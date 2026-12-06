@@ -4,184 +4,300 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مصمّم المنظومات الشمسية</title>
+<script data-own>try{var h=document.documentElement,th=JSON.parse(localStorage.getItem('solar-theme')),lg=JSON.parse(localStorage.getItem('solar-lang'));if(th==='light'||th==='dark')h.dataset.theme=th;if(lg==='en'){h.lang='en';h.dir='ltr'}}catch(e){}</script>
 <link data-own rel="preconnect" href="https://fonts.googleapis.com">
 <link data-own rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link data-own rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<link data-own rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap">
 <style data-own>
-/* VOICE work: an installer's sizing tool used in front of the customer
-   IDEA a solar module datasheet: cobalt title strip, exact panels on one baseline
-   PICTURE the proposed system drawn live: every panel, the inverter, the battery stack, the house
-   COLOUR white ground, cobalt #1240e0, sun yellow #ffbf1f accent, pale #eef2ff zones; night #0a0d18
-   TYPE Readex Pro 600 display + IBM Plex Sans Arabic
-   LAYOUT laptop: loads column beside the live result; phone: title, picture, options, then loads */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0d1222,#e8ecfb);--mut:light-dark(#4a5372,#9aa5c8);--co:light-dark(#1240e0,#3f63ff);--link:light-dark(#1240e0,#8ea4ff);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d3dcf7,#28325c);--sun:#ffbf1f;--cell:light-dark(#1a2f8a,#2c48c4)}
+/* VOICE an installer's sizing tool, opened in front of the customer
+   WORLD sun on night ink: amber is energy, deep blue is the photovoltaic cell, the rest stays quiet
+   PICTURE the proposed system drawn live on a stage: every panel, the inverter, the battery stack, the house
+   TYPE Alexandria (display, numbers) + Rubik (text); both carry Arabic and Latin
+   LAYOUT laptop: inputs beside the live proposal; phone: proposal first, then inputs */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f2ec,#0a0c11);
+  --surface:light-dark(#ffffff,#11141b);
+  --surface-2:light-dark(#eeebe3,#181c26);
+  --line:light-dark(#e2ddd1,#222836);
+  --line-strong:light-dark(#c9c2b3,#353d50);
+  --ink:light-dark(#15171c,#eceef3);
+  --mut:light-dark(#5a5f6b,#99a1b3);
+  --sun:#ffb020;
+  --sun-hover:#f5a300;
+  --on-sun:#1c1200;
+  --sun-ink:light-dark(#8a4d00,#ffc552);
+  --sun-soft:light-dark(#f4d08b,#7c5c1e);
+  --cell:light-dark(#22409f,#3059e6);
+  --cell-line:light-dark(#6f86d6,#7d98ff);
+  --bat:light-dark(#1f7a50,#3fcf88);
+  --stage:light-dark(#fffaf0,#0c111d);
+  --fd:"Alexandria","Rubik",system-ui,sans-serif;
+  --fb:"Rubik","Alexandria",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:70px}
-h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+html{scrollbar-color:var(--line-strong) transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip;padding-bottom:88px;caret-color:var(--sun-ink);-webkit-font-smoothing:antialiased}
+::selection{background:color-mix(in srgb,var(--sun) 38%,transparent);color:var(--ink)}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em;font-weight:600}
 [hidden]{display:none!important}
-.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:2px solid var(--sun-ink);outline-offset:2px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--bg);padding-block:12px}
+.top-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;flex:none}
+.brand h1{font-size:19px;font-weight:700;white-space:nowrap}
+.brand p{margin:1px 0 0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{background:transparent;color:var(--mut);border:0;border-radius:9px;padding:7px 16px;min-height:40px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=page]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(20 16 5/.1),0 2px 6px rgb(20 16 5/.06)}
+.tools{justify-self:end;display:flex;gap:8px}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;min-width:42px;padding:0 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font-weight:500;font-size:14px;transition:border-color .15s}
+.tool:hover{border-color:var(--line-strong)}
+.tool.icon{padding:0}
+.tool .ic{width:18px;height:18px}
+.tool[lang=ar]{font-family:var(--fb)}
+#themeB .i-sun,#themeB[data-cur=dark] .i-moon{display:none}
+#themeB[data-cur=dark] .i-sun{display:block}
+@media(max-width:820px){.top-in{grid-template-columns:minmax(0,1fr) auto}.tabs{grid-column:1/-1;order:3}.tabs button{flex:1;padding-inline:8px}}
+@media(max-width:420px){#langB .ic{display:none}.brand{gap:10px}.mark{width:36px;height:36px}.brand h1{font-size:18px}}
+
+/* form parts */
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:32px}.inp{order:-1}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel+.panel{margin-top:16px}
+.panel h3{font-size:17px;margin-bottom:14px}
+.f{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%;transition:border-color .15s,background .15s}
+input:not([type=checkbox]):not([type=radio]):hover,select:hover,textarea:hover{border-color:var(--line-strong)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid color-mix(in srgb,var(--sun) 75%,transparent);outline-offset:0;border-color:var(--sun);background:var(--surface)}
+input::placeholder{color:color-mix(in srgb,var(--mut) 80%,transparent)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238b909c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-inline-end:36px;cursor:pointer}
+[dir=ltr] select{background-position:right 14px center}
+input[type=checkbox],input[type=radio]{accent-color:var(--sun);width:20px;height:20px;margin:0;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;border:1px solid var(--sun);background:var(--sun);color:var(--on-sun);padding:8px 16px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--sun-hover);border-color:var(--sun-hover)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn.ghost:hover{background:var(--surface-2)}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0;line-height:1.65}
+.lhead{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:12.5px;color:var(--mut);padding:0 2px 8px}
+.ld,.pr{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.ld .nm,.pr .nm{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.nm>input{flex:1;font-weight:500}
+.mot{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);min-height:44px;padding-inline:4px;white-space:nowrap;cursor:pointer}
+.del{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;width:44px;border:1px solid transparent;background:transparent;color:var(--mut);border-radius:10px;transition:background .15s,color .15s}
+.del:hover{background:var(--surface-2);color:var(--ink)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:480px){.add{grid-template-columns:minmax(0,1fr)}}
+
+/* proposal */
+.meta{margin:0;color:var(--mut);font-size:14px}
+.ptitle{margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.ptitle .tier{font-size:clamp(20px,2.4vw,26px);color:var(--sun-ink)}
+.ptitle bdi{font-size:clamp(40px,5.4vw,60px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.specs{margin:12px 0 0;color:var(--mut);font-size:15px;max-width:62ch}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.opt{text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:3px;color:var(--ink);align-content:start;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--line-strong)}
+.opt .ot{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.opt .ot::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);flex:none;box-sizing:border-box;transition:border .15s}
+.opt b{font:600 21px/1.3 var(--fd)}
+.opt small{font-size:12.5px;color:var(--mut);line-height:1.55;display:flex;flex-wrap:wrap;gap:0 10px}
+.opt small span{white-space:nowrap}
+.opt[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 9%,var(--surface))}
+.opt[aria-pressed=true] .ot::before{border:4.5px solid var(--sun)}
+.stage{margin:16px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.shead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:10px 12px 10px 16px;padding-inline:16px 10px;border-bottom:1px solid var(--line)}
+.scap{margin:0;font-size:14px;font-weight:500}
+.seg{display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--mut);border-radius:8px;min-height:38px;padding:4px 12px;font-size:14px;font-weight:500;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgb(20 16 5/.1),0 2px 6px rgb(20 16 5/.06)}
+.seg .ic{width:16px;height:16px}
+.fig{position:relative;aspect-ratio:640/420;background:var(--stage)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sys{--sky1:light-dark(#cfe2f5,#1c2b47);--sky2:light-dark(#fbf3e2,#3f3a4b);--wall:light-dark(#efe4d0,#2b3243);--wall2:light-dark(#dfd0b4,#222838);--room:light-dark(#fbf6ec,#1a2131);--ground:light-dark(#e5d8bd,#1a202d);--ground2:light-dark(#d3c09b,#141924);--leaf:light-dark(#5e8c4f,#3d6b4c);--trunk:light-dark(#9b7450,#6a533c);--trunk2:light-dark(#7d5b3c,#54412f);--node:light-dark(#ffffff,#121826);--batbody:light-dark(#f6f5f1,#2b3243);--icon:var(--ink)}
+#sys.night{--sky1:#050a16;--sky2:#1c2443;--wall:#2a3041;--wall2:#212636;--room:#2b2119;--ground:#121722;--ground2:#0d1119;--leaf:#21392d;--trunk:#3c3027;--trunk2:#2d241d;--node:#1b1611;--batbody:#2a3040;--icon:#ffd58a}
+#sys.night.off{--room:#151a24;--icon:#7d8496}
+#sys .sk1{stop-color:var(--sky1)}#sys .sk2{stop-color:var(--sky2)}
+#sys .wall{fill:var(--wall)}#sys .wall2{fill:var(--wall2)}#sys .room{fill:var(--room)}
+#sys .gnd{fill:var(--ground)}#sys .gnd2{fill:var(--ground2)}
+#sys .leaf{fill:var(--leaf)}#sys .trunk{fill:var(--trunk)}#sys .ring{stroke:var(--trunk2);stroke-width:1.6;stroke-linecap:round}#sys .date{fill:#b5621b}
+#sys .sun{fill:#ffc23d}#sys .ray{stroke:#ffc23d;stroke-width:2.6;stroke-linecap:round}
+#sys .moon{fill:#f2e6c6}#sys .star{fill:#fff}
+#sys .pv{fill:var(--cell);stroke:var(--cell-line);stroke-width:.8}
+#sys .pvl{stroke:var(--cell-line);stroke-opacity:.6;stroke-width:.8;fill:none}
+#sys.night .pvg{opacity:.55}
+#sys .leg{stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+#sys .rail{stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+#sys .wire{stroke:var(--line-strong);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#sys.night .wire{stroke:#3a4256}
+#sys .glowl{stroke:var(--sun);stroke-width:9;fill:none;opacity:.25;stroke-linecap:round;stroke-linejoin:round}
+#sys.night .glowl{opacity:.6}
+#sys .flow{stroke:var(--sun);stroke-width:3.5;fill:none;stroke-dasharray:4 10;stroke-linecap:round;stroke-linejoin:round;animation:fl 1.1s linear infinite}
+#sys .flow.rev{animation-direction:reverse}
+@keyframes fl{to{stroke-dashoffset:-14}}
+#sys .board{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
+#sys .lamp{fill:var(--sun)}
+#sys .node{fill:var(--node);stroke:var(--line-strong);stroke-width:1.5}
+#sys .node.on{stroke:var(--sun);stroke-width:2}
+#sys .ico *{fill:none;stroke:var(--icon);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#sys .dim{opacity:.38}
+#sys .inv{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5}
+#sys.night .inv{fill:#1d2333;stroke:#3a4256}
+#sys .scr{fill:#0c1f2c}#sys .scrbar{fill:var(--sun)}#sys .led{fill:var(--mut)}#sys .led.on{fill:#3fcf88}
+#sys .batb{fill:var(--batbody);stroke:var(--line-strong);stroke-width:1.2}
+#sys.night .batb{stroke:#3a4256}
+#sys .batl{fill:var(--bat)}
+#sys .nobat{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4}
+#sys .co circle{fill:var(--sun);stroke:var(--stage);stroke-width:3}
+#sys text{font:700 17px var(--fd);fill:#1c1200;text-anchor:middle;dominant-baseline:central}
+#sys .bx{font:600 13px var(--fd);fill:var(--ink)}
+#sys.night .bx{fill:#e8eaf0}
+.legend{list-style:none;margin:0;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;border-top:1px solid var(--line)}
+.legend li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px;align-items:center}
+.legend .bd{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--sun);color:var(--on-sun);font:700 13px/24px var(--fd);text-align:center}
+.legend span{font-size:12.5px;color:var(--mut)}
+.legend b{font-weight:500;font-size:14px}
+@media(max-width:600px){.legend{grid-template-columns:minmax(0,1fr)}}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--line);background:var(--surface)}
+.reads>div{padding:12px 16px;border-inline-start:1px solid var(--line)}
+.reads>div:first-child{border-inline-start:0}
+.reads dt{font-size:12.5px;color:var(--mut)}
+.reads dd{margin:2px 0 0;white-space:nowrap}
+.reads b{font:600 22px var(--fd);font-variant-numeric:tabular-nums}
+.reads small{font-size:12.5px;color:var(--mut);margin-inline-start:5px}
+@media(max-width:600px){.reads{grid-template-columns:repeat(2,minmax(0,1fr))}.reads>div:nth-child(3){border-inline-start:0}.reads>div:nth-child(n+3){border-top:1px solid var(--line)}}
+#resBody>.panel{margin-top:16px}
+.srow{display:grid;grid-template-columns:4.8em minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:7px 0;font-size:14.5px}
+.sbar{position:relative;height:10px;background:var(--surface-2);border-radius:999px}
+.sbar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--sun-soft);border-radius:999px}
+.srow.on .sbar i{background:var(--sun)}
+.srow.on span:first-child{font-weight:600}
+.sbar b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-inline-start:-1px;background:var(--ink);border-radius:2px}
+.srow .num{text-align:end}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th:first-child,td:first-child{padding-inline-start:0}th:last-child,td:last-child{padding-inline-end:0}
+th{font-size:12.5px;color:var(--mut);font-weight:500}
+.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600;border-bottom:0;padding-top:16px;vertical-align:baseline}
+tfoot .n{font:700 24px var(--fd);letter-spacing:-.02em}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--sun-ink);min-height:44px;display:flex;align-items:center;font-weight:500}
+textarea{font-size:15px;line-height:1.55;resize:vertical}
+.fine{max-width:75ch}
+.empty{color:var(--mut)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 5px}.opts{gap:6px}.opt{padding:10px}.opt b{font-size:17px}.opt .ot{font-size:13px}.panel{padding:16px}}
+
+/* parts & settings */
+.vh{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em}
+.vlead{max-width:70ch}
+.pgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-top:20px;align-items:start}
+.pgrid .panel+.panel{margin-top:0}
+.pr .mot{font-size:12.5px}
+.savebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.sgrid{display:grid;gap:18px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:20px}
+.sgrid .note{margin-top:6px}
+
+/* phone bar */
+.stick{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;background:light-dark(#17191f,#1d2230);color:#f3f4f7;border-radius:14px;padding-block:8px;padding-inline:16px 8px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;box-shadow:0 10px 30px rgb(0 0 0/.28)}
+.stick button{background:var(--sun);color:var(--on-sun);border:0;border-radius:10px;min-height:42px;padding:6px 14px;font-weight:600;white-space:nowrap}
+@media(min-width:980px){.stick{display:none!important}body{padding-bottom:0}}
 </style>
 </head>
 <body>
-<style data-own>
-.top{background:#1240e0;color:#fff;padding-block:14px}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
-.top h1{font-size:clamp(26px,4vw,36px);font-weight:700}
-.top p{margin:4px 0 0;font-size:14px;opacity:.9}
-.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.5);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:#1240e0;border-color:#fff;font-weight:600}
-.tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-</style>
-<header data-own class="top band"><div class="wrap">
-<div><h1>مصمّم المنظومات</h1><p id="coName">شركة الطاقة الشمسية</p></div>
-<nav class="tabs" aria-label="الأقسام"><button id="t-design" data-v="design" aria-selected="true">التصميم</button><button id="t-parts" data-v="parts" aria-selected="false">القطع والأسعار</button><button id="t-set" data-v="set" aria-selected="false">الإعدادات</button></nav>
+<header data-own class="top band"><div class="wrap top-in">
+<div class="brand">
+<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#ffb020"/><circle cx="27.5" cy="12.5" r="4.5" fill="#1c1200"/><path d="M8 31l4.5-11h20L28 31z" fill="#1c1200"/><path d="M20.5 20l-2 11M10.3 25.5h20" stroke="#ffb020" stroke-width="1.4"/></svg>
+<div><h1 data-t="appName">مصمّم المنظومات</h1><p id="coName">شركة الطاقة الشمسية</p></div>
+</div>
+<nav class="tabs" data-t-aria="navAria" aria-label="الأقسام"><button type="button" id="t-design" data-v="design" aria-current="page" data-t="tabDesign">التصميم</button><button type="button" id="t-parts" data-v="parts" data-t="tabParts">القطع والأسعار</button><button type="button" id="t-set" data-v="set" data-t="tabSet">الإعدادات</button></nav>
+<div class="tools">
+<button type="button" class="tool" id="langB" lang="en"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="langL">English</span></button>
+<button type="button" class="tool icon" id="themeB" aria-label="الوضع الغامق"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+</div>
 </div></header>
 
-<style data-own>
-.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.inp{order:-1}}
-.panel{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
-.panel+.panel{margin-top:16px}
-.panel h3{font-size:18px;margin-bottom:10px}
-.f{display:grid;gap:4px;font-size:13px;color:var(--mut)}
-.f input,.f select,.f textarea,.nm>input{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:1px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:1px solid var(--co);background:var(--co);color:#fff;padding:8px 16px;cursor:pointer;font-weight:600;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--link);border-color:var(--link)}
-.note{font-size:13px;color:var(--mut);margin:8px 0 0}
-.ld{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr)) 44px;gap:6px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
-.ld .nm{grid-column:1/-1;display:flex;gap:8px;align-items:center}
-.ld .nm>input{flex:1}
-.mot{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);min-height:44px;white-space:nowrap;cursor:pointer}
-.mot input{width:20px;height:20px;margin:0}
-.del{min-height:44px;width:44px;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:8px;font-size:22px;line-height:1;cursor:pointer}
-.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:12px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-</style>
 <main data-own id="v-design" class="band"><div class="wrap grid">
-<section class="res" id="res" aria-label="التصميم المقترح">
-<p id="empty" class="panel" hidden></p>
+<section class="res" id="res" data-t-aria="resAria" aria-label="التصميم المقترح">
+<p id="empty" class="panel empty" hidden></p>
 <div id="resBody">
-<p class="note" id="rMeta" style="margin:0 0 6px"></p>
-<h2 id="rTitle" style="font-size:clamp(28px,4vw,40px)"></h2>
-<p id="rSub" style="margin:8px 0 0"></p>
-<style data-own>
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.opt{text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:44px;cursor:pointer;display:grid;gap:2px;color:var(--ink);align-content:start}
-.opt b{font-family:"Readex Pro",sans-serif;font-size:15px}
-.opt .num{font-size:17px;font-weight:600;color:var(--link)}
-.opt small{font-size:13px;color:var(--mut);line-height:1.45}
-.opt[aria-pressed=true]{border-color:var(--co);box-shadow:inset 0 0 0 1.5px var(--co);background:var(--zone)}
-.fig{position:relative;height:clamp(300px,42vw,400px);margin:14px 0;background:var(--zone);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-#sys text{font:14px "IBM Plex Sans Arabic",sans-serif;fill:var(--ink);direction:rtl;paint-order:stroke;stroke:var(--zone);stroke-width:4px;stroke-linejoin:round}
-#sys .big{font-weight:600;font-size:16px}
-#sys .mut{fill:var(--mut)}
-#sys .in{stroke:none}
-#sys .pv{fill:var(--cell);stroke:color-mix(in srgb,var(--cell),#fff 40%);stroke-width:1}
-#sys .pvl{stroke:rgb(255 255 255/.25);stroke-width:1;fill:none}
-#sys .wire{stroke:var(--line);stroke-width:5;fill:none;stroke-linecap:round}
-#sys .flow{stroke:var(--sun);stroke-width:4;fill:none;stroke-dasharray:4 10;stroke-linecap:round;animation:fl 1.1s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-14}}
-#sys .box{fill:var(--bg);stroke:var(--co);stroke-width:2}
-#sys .bat{fill:var(--co)}
-#sys .home{fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 14px;margin-bottom:16px}
-.kpi{border-top:3px solid var(--co);padding:8px 2px 0}
-.kpi span{display:block;font-size:13px;color:var(--mut)}
-.kpi b{font-size:clamp(22px,3vw,26px);font-family:"Readex Pro",sans-serif}
-.kpi small{font-size:13px;color:var(--mut);margin-inline-start:4px}
-.srow{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
-.sbar{position:relative;height:16px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
-.sbar i{position:absolute;inset-block:0;inset-inline-start:0;background:color-mix(in srgb,var(--co),var(--bg) 45%);border-radius:8px}
-.srow.on .sbar i{background:var(--co)}
-.srow.on span:first-child{font-weight:600}
-.sbar b{position:absolute;top:-6px;bottom:-6px;width:3px;margin-inline-start:-1px;background:var(--ink);border-radius:2px}
-.srow .num{text-align:end}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:500}
-.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-tfoot td{font-weight:700;border-bottom:0;font-size:17px}
-.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
-details{margin-top:10px}
-summary{cursor:pointer;color:var(--link);min-height:44px;display:flex;align-items:center}
-textarea{width:100%;font-size:15px;line-height:1.5}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.opt{padding:8px}.opt b{font-size:14px}}
-</style>
-<div class="opts" id="opts" role="group" aria-label="الخيارات"></div>
-<div class="fig"><svg id="sys" role="img" aria-label="رسم المنظومة المقترحة"></svg></div>
-<div class="kpis" id="kpis"></div>
-<div class="panel"><h3>الإنتاج اليومي حسب الموسم</h3><div id="seas"></div><p class="note" id="seasNote"></p></div>
-<div class="panel"><h3>عرض السعر</h3><div class="scroll"><table id="bom"></table></div>
-<div class="share"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">إرسال بالواتساب</a><button class="btn ghost" id="copy" type="button">نسخ العرض</button><span id="copyMsg" class="note" style="margin:0" aria-live="polite"></span></div>
-<details><summary>نص العرض</summary><label class="f"><span>تكدر تنسخه يدوياً من هنا</span><textarea id="qText" readonly rows="11"></textarea></label></details>
-</div>
-<p class="note">الحساب للتصميم المبدئي وعرض السعر. الفني بالكشف يأكد السطح والظل وأقطار الوايرات وتقسيم السترينكات حسب فولتية الانفرتر. ساعات الشمس لكل محافظة من profilesolar.com (بيانات NASA POWER).</p>
+<p class="meta" id="rMeta"></p>
+<h2 class="ptitle" id="rTitle"></h2>
+<p class="specs" id="rSub"></p>
+<div class="opts" id="opts" role="group" data-t-aria="optsAria" aria-label="الخيارات"></div>
+<figure class="stage">
+<div class="shead"><p class="scap" id="sceneCap"></p><div class="seg" role="group" data-t-aria="sceneAria" aria-label="وقت العرض"><button type="button" data-sc="day" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span data-t="dayS">النهار</span></button><button type="button" data-sc="night" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span data-t="nightS">الليل</span></button></div></div>
+<div class="fig"><svg id="sys" viewBox="0 0 640 420" role="img" data-t-aria="sysAria" aria-label="رسم المنظومة المقترحة"></svg></div>
+<ol class="legend" id="legend"></ol>
+<dl class="reads" id="kpis"></dl>
+</figure>
+<section class="panel"><h3 data-t="seasH">الإنتاج اليومي حسب الموسم</h3><div id="seas"></div><p class="note" id="seasNote"></p></section>
+<section class="panel"><h3 data-t="quoteH">عرض السعر</h3><div class="scroll"><table id="bom"></table></div>
+<div class="share"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/></svg><span data-t="wa">إرسال بالواتساب</span></a><button class="btn ghost" id="copy" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span data-t="copy">نسخ العرض</span></button><span id="copyMsg" class="note" style="margin:0" aria-live="polite"></span></div>
+<details><summary data-t="qTextSum">نص العرض</summary><label class="f"><span data-t="qTextHint">تكدر تنسخه يدوياً من هنا</span><textarea id="qText" readonly rows="11"></textarea></label></details>
+</section>
+<p class="note fine" data-t="disclaimer">الحساب للتصميم المبدئي وعرض السعر. الفني بالكشف يأكد السطح والظل وأقطار الوايرات وتقسيم السترينكات حسب فولتية الانفرتر. ساعات الشمس لكل محافظة من profilesolar.com (بيانات NASA POWER).</p>
 </div>
 </section>
 
-<section class="inp" aria-label="المعطيات">
-<div class="panel"><h3>الزبون</h3>
+<section class="inp" data-t-aria="inpAria" aria-label="المعطيات">
+<div class="panel"><h3 data-t="custH">الزبون</h3>
 <div class="two">
-<label class="f"><span>الاسم</span><input id="cName" autocomplete="off"></label>
-<label class="f"><span>رقم الهاتف</span><input id="cPhone" inputmode="tel" autocomplete="off" placeholder="07xxxxxxxxx"></label>
-<label class="f"><span>المحافظة</span><select id="cGov"></select></label>
-<label class="f"><span>نصمم على موسم</span><select id="cSeason"></select></label>
+<label class="f"><span data-t="cName">الاسم</span><input id="cName" autocomplete="off"></label>
+<label class="f"><span data-t="cPhone">رقم الهاتف</span><input id="cPhone" inputmode="tel" autocomplete="off" placeholder="07xxxxxxxxx" dir="ltr"></label>
+<label class="f"><span data-t="cGov">المحافظة</span><select id="cGov"></select></label>
+<label class="f"><span data-t="cSeason">نصمم على موسم</span><select id="cSeason"></select></label>
 </div>
-<p class="note" id="sampleNote">مثال تجريبي: زبون وهمي حتى تشوف شلون تشتغل الحاسبة.</p>
+<p class="note" id="sampleNote" data-t="sampleNote">مثال تجريبي: زبون وهمي حتى تشوف شلون تشتغل الحاسبة.</p>
 </div>
-<div class="panel"><h3>الأحمال</h3>
+<div class="panel"><h3 data-t="loadsH">الأحمال</h3>
+<div class="lhead" id="lhead" aria-hidden="true"><span data-t="qty">العدد</span><span data-t="watt">واط</span><span data-t="dayH">نهار (ساعة)</span><span data-t="nightH">ليل (ساعة)</span></div>
 <div id="loads"></div>
-<div class="add"><label class="f"><span>أضف جهاز</span><select id="addPre"></select></label><button class="btn ghost" id="addCus" type="button">+ جهاز آخر</button></div>
-<div class="acts"><button class="btn ghost" id="newC" type="button">زبون جديد</button><button class="btn ghost" id="sampleC" type="button">رجّع المثال</button></div>
-<p class="note">الثلاجة والمجمدة والسبلت محسوبة على نسبة اشتغال الماطور، مو على كل الساعات. "ماطور" يعني الجهاز يسحب تيار عالي لحظة التشغيل.</p>
+<div class="add"><label class="f"><span data-t="addPre">أضف جهاز</span><select id="addPre"></select></label><button class="btn ghost" id="addCus" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addCus">جهاز آخر</span></button></div>
+<div class="acts"><button class="btn ghost" id="newC" type="button" data-t="newC">زبون جديد</button><button class="btn ghost" id="sampleC" type="button" data-t="sampleC">رجّع المثال</button></div>
+<p class="note" data-t="loadsNote">الثلاجة والمجمدة والسبلت محسوبة على نسبة اشتغال الماطور، مو على كل الساعات. "ماطور" يعني الجهاز يسحب تيار عالي لحظة التشغيل.</p>
 </div>
 </section>
 </div></main>
 
-<style data-own>
-.pgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:16px;align-items:start}
-.pgrid .panel+.panel{margin-top:0}
-.rad{justify-items:center}
-.rad input{width:24px;height:24px;min-height:0;margin:10px 0}
-.savebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
-.vh{font-size:clamp(28px,4vw,40px)}
-.sgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:16px}
-</style>
 <main data-own id="v-parts" class="band" hidden><div class="wrap">
-<h2 class="vh">القطع والأسعار</h2>
-<p class="note">الأسعار المكتوبة تجريبية. غيّرها بأسعار البيع مالتك واضغط حفظ، والحاسبة تختار منها تلقائياً.</p>
+<h2 class="vh" data-t="partsH">القطع والأسعار</h2>
+<p class="note vlead" data-t="partsNote">الأسعار المكتوبة تجريبية. غيّرها بأسعار البيع مالتك واضغط حفظ، والحاسبة تختار منها تلقائياً.</p>
 <div class="pgrid">
-<div class="panel"><h3>الألواح</h3><div id="p-panels"></div><div class="acts"><button class="btn ghost" data-add="panels" type="button">+ لوح</button></div><p class="note">اللوح "الافتراضي" هو اللي تصمم عليه الحاسبة.</p></div>
-<div class="panel"><h3>الانفرترات</h3><div id="p-inverters"></div><div class="acts"><button class="btn ghost" data-add="inverters" type="button">+ انفرتر</button></div><p class="note">حد الألواح = أعلى قدرة ألواح يتحملها الانفرتر بالكيلوواط.</p></div>
-<div class="panel"><h3>البطاريات</h3><div id="p-batteries"></div><div class="acts"><button class="btn ghost" data-add="batteries" type="button">+ بطارية</button></div></div>
+<div class="panel"><h3 data-t="panelsH">الألواح</h3><div id="p-panels"></div><div class="acts"><button class="btn ghost" data-add="panels" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addPanel">لوح</span></button></div><p class="note" data-t="panelsNote">اللوح "الافتراضي" هو اللي تصمم عليه الحاسبة.</p></div>
+<div class="panel"><h3 data-t="invsH">الانفرترات</h3><div id="p-inverters"></div><div class="acts"><button class="btn ghost" data-add="inverters" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addInv">انفرتر</span></button></div><p class="note" data-t="invsNote">حد الألواح = أعلى قدرة ألواح يتحملها الانفرتر بالكيلوواط.</p></div>
+<div class="panel"><h3 data-t="batsH">البطاريات</h3><div id="p-batteries"></div><div class="acts"><button class="btn ghost" data-add="batteries" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addBat">بطارية</span></button></div></div>
 </div>
-<div class="savebar"><button class="btn" id="saveParts" type="button">حفظ القطع والأسعار</button><span class="note saveMsg" style="margin:0" aria-live="polite"></span></div>
+<div class="savebar"><button class="btn" id="saveParts" type="button" data-t="saveParts">حفظ القطع والأسعار</button><span class="note saveMsg" style="margin:0" aria-live="polite"></span></div>
 </div></main>
 
 <main data-own id="v-set" class="band" hidden><div class="wrap">
-<h2 class="vh">الإعدادات</h2>
-<p class="note">معلومات الشركة تطلع بعرض السعر. أرقام الحساب جاهزة على قيم واقعية، غيّرها إذا عندك خبرة بغيرها.</p>
+<h2 class="vh" data-t="setH">الإعدادات</h2>
+<p class="note vlead" data-t="setNote">معلومات الشركة تطلع بعرض السعر. أرقام الحساب جاهزة على قيم واقعية، غيّرها إذا عندك خبرة بغيرها.</p>
 <div class="sgrid" id="setF"></div>
-<div class="savebar"><button class="btn" id="saveSet" type="button">حفظ الإعدادات</button><span class="note saveMsg" style="margin:0" aria-live="polite"></span></div>
+<div class="savebar"><button class="btn" id="saveSet" type="button" data-t="saveSet">حفظ الإعدادات</button><span class="note saveMsg" style="margin:0" aria-live="polite"></span></div>
 </div></main>
 
-<style data-own>
-.stick{position:fixed;inset-inline:0;bottom:0;z-index:5;background:#1240e0;color:#fff;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:15px}
-.stick button{background:#fff;color:#1240e0;border:0;border-radius:999px;min-height:40px;padding:6px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
-@media(min-width:900px){.stick{display:none!important}body{padding-bottom:0}}
-</style>
-<div data-own class="stick" id="stick" hidden><span id="stickT"></span><button type="button" id="stickB">شوف التصميم</button></div>
+<div data-own class="stick" id="stick" hidden><span id="stickT"></span><button type="button" id="stickB" data-t="stickB">شوف التصميم</button></div>
 
 <script data-own type="application/json" id="store">{"ts":0,"company":{"name":"شركة الطاقة الشمسية","phone":"","cur":"$","notes":"السعر يشمل النصب والتشغيل. العرض صالح لمدة 7 أيام."},"calc":{"pr":75,"dod":90,"inv":92,"rt":95,"sim":80,"inst":15,"acc":50},"panels":[{"name":"لوح 585 واط","w":585,"price":80,"def":true},{"name":"لوح 620 واط","w":620,"price":92},{"name":"لوح 450 واط","w":450,"price":62}],"inverters":[{"name":"انفرتر هايبرد 3.6 كيلو","kw":3.6,"pv":4.6,"price":380},{"name":"انفرتر هايبرد 6 كيلو","kw":6,"pv":8,"price":650},{"name":"انفرتر هايبرد 8 كيلو","kw":8,"pv":10.4,"price":980},{"name":"انفرتر هايبرد 10 كيلو","kw":10,"pv":13,"price":1250},{"name":"انفرتر هايبرد 12 كيلو","kw":12,"pv":15.6,"price":1550}],"batteries":[{"name":"بطارية ليثيوم 5 كيلو (48V 100Ah)","kwh":5.12,"price":750},{"name":"بطارية ليثيوم 10 كيلو (48V 200Ah)","kwh":10.24,"price":1400},{"name":"بطارية ليثيوم 16 كيلو","kwh":16,"price":2100}]}</script>
 <script data-own>
@@ -189,22 +305,116 @@ textarea{width:100%;font-size:15px;line-height:1.5}
 const $=s=>document.querySelector(s);
 const PRISTINE=document.documentElement.cloneNode(true);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GOV=[["بغداد",8.32,5.22,3.69,6.98],["البصرة",8.41,5.68,4.2,7.26],["نينوى",8.36,4.98,3.17,6.54],["أربيل",8.61,5,3.02,6.57],["السليمانية",8.56,5.19,3.31,6.75],["دهوك",8.58,4.99,3.26,6.73],["حلبجة",8.56,5.19,3.31,6.75],["كركوك",8.5,5.12,3.43,6.85],["صلاح الدين",8.58,5.23,3.6,7.02],["ديالى",8.32,5.22,3.69,6.98],["الأنبار",8.32,5.16,3.75,7.03],["بابل",8.29,5.31,3.74,7.09],["كربلاء",8.29,5.31,3.74,7.09],["النجف",8.29,5.31,3.74,7.09],["واسط",8.33,5.29,3.73,7.08],["القادسية",8.22,5.26,3.81,7.08],["ميسان",8.32,5.38,3.83,6.99],["ذي قار",8.31,5.38,3.85,7.13],["المثنى",8.18,5.32,3.87,7.09]];
-const SEAS=[["1","الصيف"],["4","الربيع"],["2","الخريف"],["3","الشتاء"],["0","معدل السنة"]];
-const PRE=[["سبلت 1 طن انفرتر",1000,1.5,.7,8,4],["سبلت 1.5 طن انفرتر",1500,1.5,.7,8,4],["سبلت 2 طن انفرتر",2000,1.5,.7,8,4],["سبلت 1.5 طن عادي",1800,3,.85,8,4],["مبردة هواء",250,2,1,10,6],["ثلاجة",200,3,.45,12,12],["مجمدة",250,3,.5,12,12],["مضخة ماء 1 حصان",750,3,1,1,0],["غسالة",500,2,1,1,0],["تلفزيون",100,1,1,4,4],["إنارة LED (لمبة)",12,1,1,0,6],["مروحة سقفية",75,1.5,1,6,6],["راوتر وكاميرات",25,1,1,12,12],["كمبيوتر",150,1,1,6,2],["مكوى",1200,1,1,.5,0],["مايكروويف",1200,1,1,.25,0]];
-const TIERS=[{k:"اقتصادي",pv:1,bat:.5,inv:1},{k:"متوازن",pv:1.15,bat:1,inv:1},{k:"مريح",pv:1.35,bat:1.3,inv:1.25}];
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---------- language ---------- */
+let LANG=LS.get('solar-lang')==='en'?'en':'ar';
+const EN=()=>LANG==='en';
+// every interface string: [Arabic, English]
+const T={
+  docTitle:['مصمّم المنظومات الشمسية','Solar System Designer'],
+  appName:['مصمّم المنظومات','Solar Designer'],
+  navAria:['الأقسام','Sections'],
+  tabDesign:['التصميم','Design'],tabParts:['القطع والأسعار','Parts & prices'],tabSet:['الإعدادات','Settings'],
+  toDark:['الوضع الغامق','Dark mode'],toLight:['الوضع الفاتح','Light mode'],
+  resAria:['التصميم المقترح','Proposed design'],optsAria:['الخيارات','Options'],sysAria:['رسم المنظومة المقترحة','Diagram of the proposed system'],inpAria:['المعطيات','Inputs'],
+  seasH:['الإنتاج اليومي حسب الموسم','Daily production by season'],
+  quoteH:['عرض السعر','Quote'],
+  wa:['إرسال بالواتساب','Send on WhatsApp'],copy:['نسخ العرض','Copy quote'],
+  qTextSum:['نص العرض','Quote text'],qTextHint:['تكدر تنسخه يدوياً من هنا','You can copy it by hand from here'],
+  disclaimer:['الحساب للتصميم المبدئي وعرض السعر. الفني بالكشف يأكد السطح والظل وأقطار الوايرات وتقسيم السترينكات حسب فولتية الانفرتر. ساعات الشمس لكل محافظة من profilesolar.com (بيانات NASA POWER).','This is a preliminary design and quote. On the site visit, the technician confirms the roof, shading, cable sizes and string layout for the inverter voltage. Sun hours per governorate from profilesolar.com (NASA POWER data).'],
+  custH:['الزبون','Customer'],cName:['الاسم','Name'],cPhone:['رقم الهاتف','Phone number'],cGov:['المحافظة','Governorate'],cSeason:['نصمم على موسم','Design for season'],
+  sampleNote:['مثال تجريبي: زبون وهمي حتى تشوف شلون تشتغل الحاسبة.','Demo: a sample customer so you can see how the calculator works.'],
+  loadsH:['الأحمال','Loads'],
+  qty:['العدد','Qty'],watt:['واط','Watts'],dayH:['نهار (ساعة)','Day (h)'],nightH:['ليل (ساعة)','Night (h)'],
+  addPre:['أضف جهاز','Add a device'],addPreOpt:['اختار جهاز…','Choose a device…'],addCus:['جهاز آخر','Other device'],
+  newC:['زبون جديد','New customer'],sampleC:['رجّع المثال','Restore example'],
+  loadsNote:['الثلاجة والمجمدة والسبلت محسوبة على نسبة اشتغال الماطور، مو على كل الساعات. "ماطور" يعني الجهاز يسحب تيار عالي لحظة التشغيل.','Fridges, freezers and split ACs are counted by how often the compressor runs, not every hour. "Motor" means the device draws a high surge current when it starts.'],
+  partsH:['القطع والأسعار','Parts & prices'],
+  partsNote:['الأسعار المكتوبة تجريبية. غيّرها بأسعار البيع مالتك واضغط حفظ، والحاسبة تختار منها تلقائياً.','The prices listed are placeholders. Replace them with your selling prices and press Save; the calculator picks from them automatically.'],
+  panelsH:['الألواح','Panels'],invsH:['الانفرترات','Inverters'],batsH:['البطاريات','Batteries'],
+  addPanel:['لوح','Panel'],addInv:['انفرتر','Inverter'],addBat:['بطارية','Battery'],
+  panelsNote:['اللوح "الافتراضي" هو اللي تصمم عليه الحاسبة.','The "default" panel is the one the calculator designs with.'],
+  invsNote:['حد الألواح = أعلى قدرة ألواح يتحملها الانفرتر بالكيلوواط.','PV limit = the most panel power the inverter accepts, in kW.'],
+  saveParts:['حفظ القطع والأسعار','Save parts & prices'],
+  setH:['الإعدادات','Settings'],
+  setNote:['معلومات الشركة تطلع بعرض السعر. أرقام الحساب جاهزة على قيم واقعية، غيّرها إذا عندك خبرة بغيرها.','Company details appear on the quote. The calculation values start at realistic defaults; change them if your experience says otherwise.'],
+  saveSet:['حفظ الإعدادات','Save settings'],
+  stickB:['شوف التصميم','View design'],
+  kW:['كيلوواط','kW'],kWh:['كيلوواط ساعة','kWh'],kWhS:['ك.و.س','kWh'],kWS:['كيلو','kW'],W:['واط','W'],hDay:['ساعة باليوم','h/day'],
+  panelsN:[n=>`${n} لوح`,n=>`${n} panel${n===1?'':'s'}`],
+  noInv:['ماكو انفرتر','No inverter'],noBat:['بدون بطارية','No battery'],
+  batL:[k=>`بطارية ${k} كيلوواط ساعة`,k=>`${k} kWh battery`],
+  specs:[(n,w,kwp,inv,bat,p)=>`${n} لوح ${w} واط (${kwp} كيلوواط) · انفرتر ${inv} · ${bat} · يغطي الليل ${p}%`,(n,w,kwp,inv,bat,p)=>`${n} × ${w} W panels (${kwp} kW) · ${inv} inverter · ${bat} · covers ${p}% of the night`],
+  arrayT:[(n,w,k)=>`${n} لوح × ${w} واط = ${k} كيلوواط`,(n,w,k)=>`${n} panels × ${w} W = ${k} kW`],
+  peakL:[k=>`ذروة ${k} كيلو`,k=>`Peak ${k} kW`],
+  batCount:[c=>c===1?'بطارية وحدة':c===2?'بطاريتين':c+' بطاريات',c=>`${c} batter${c===1?'y':'ies'}`],
+  dayS:['النهار','Day'],nightS:['الليل','Night'],sceneAria:['وقت العرض','Time of day'],
+  capDay:['بالنهار: الألواح تشغّل البيت وتشحن البطارية','By day: the panels run the house and charge the battery'],
+  capDayNB:['بالنهار: الألواح تشغّل البيت مباشرة','By day: the panels run the house directly'],
+  capNight:['بالليل: البطارية تشغّل أحمال الليل كلها','At night: the battery runs all the night loads'],
+  capNightP:[p=>`بالليل: البطارية تغطي ${p}% من أحمال الليل`,p=>`At night: the battery covers ${p}% of the night loads`],
+  capNightNB:['بالليل: بدون بطارية المنظومة ما تشغّل شي','At night: without a battery the system runs nothing'],
+  lgPanels:['الألواح','Panels'],lgInv:['الانفرتر','Inverter'],lgBat:['البطاريات','Batteries'],lgLoads:['الأحمال','Loads'],
+  devCount:[n=>n===1?'جهاز واحد':n===2?'جهازين':n<=10?`${n} أجهزة`:`${n} جهاز`,n=>`${n} device${n===1?'':'s'}`],
+  noPanels:['ماكو ألواح بصفحة القطع. أضف لوح واحد على الأقل.','There are no panels on the Parts page. Add at least one panel.'],
+  noLoads:['أضف أحمال الزبون حتى يطلع التصميم.',"Add the customer's loads to see a design."],
+  cust:['زبون','Customer'],
+  meta:[(n,g,s)=>`${n} · ${g} · تصميم على ${s}`,(n,g,s)=>`${n} · ${g} · designed for ${s.toLowerCase()}`],
+  night:['ليل','Night'],
+  dayNeed:['احتياج النهار','Daytime need'],nightNeed:['احتياج الليل','Night need'],peak:['حمل الذروة','Peak load'],sunH:['شمس التصميم','Design sun hours'],
+  seasNote:[n=>`الأرقام كيلوواط ساعة باليوم. الخط الغامق = احتياج الزبون (${n}) بالأحمال اللي دخلتها.`,n=>`Figures are kWh per day. The dark line is the customer's need (${n}) from the loads you entered.`],
+  winterNote:[' بالشتاء الإنتاج أقل منه، بس إذا السبلتات تطفى بالشتاء الاحتياج ينزل هواية.',' Winter production is below it, but if the split ACs are off in winter the need drops a lot.'],
+  item:['البند','Item'],price:['السعر','Price'],sub:['المجموع','Subtotal'],total:['المجموع','Total'],
+  qTitle:[c=>`عرض سعر منظومة طاقة شمسية - ${c}`,c=>`Solar system quote - ${c}`],
+  phoneL:['هاتف','Phone'],custL:['الزبون','Customer'],optL:['الخيار','Option'],
+  devName:['اسم الجهاز','Device name'],motor:['ماطور','Motor'],del:[n=>`حذف ${n}`,n=>`Remove ${n}`],
+  noLoadsYet:['ماكو أحمال بعد. اختار جهاز من القائمة.','No loads yet. Choose a device from the list.'],
+  pName:['الاسم','Name'],fPrice:['السعر','Price'],fPV:['حد الألواح','PV limit (kW)'],def:['افتراضي','Default'],noParts:['ماكو قطع. أضف وحدة.','No parts yet. Add one.'],
+  sCo:['اسم الشركة','Company name'],sPhone:['رقم هاتف الشركة','Company phone'],sCur:['العملة','Currency'],usd:['دولار $','US dollar ($)'],iqd:['دينار عراقي','Iraqi dinar (IQD)'],
+  sNotes:['ملاحظات آخر عرض السعر','Notes at the end of the quote'],hNotes:['نص تجريبي، اكتب شروطك.','Sample text; write your own terms.'],
+  sInst:['هيكل ونصب لكل لوح','Mounting & installation per panel'],sAcc:['وايرات وحمايات لكل كيلوواط ألواح','Cables & protection per kW of panels'],hCur:['بالعملة اللي اخترتها.','In the currency you chose.'],
+  sPr:['كفاءة المنظومة %','System efficiency %'],hPr:['حرارة الصيف والغبار والوايرات تنقص الإنتاج؛ 75% رقم واقعي بالعراق.','Summer heat, dust and cabling reduce output; 75% is realistic in Iraq.'],
+  sDod:['عمق تفريغ البطارية %','Battery depth of discharge %'],hDod:['ليثيوم 90%، أسيد 50%.','Lithium 90%, lead-acid 50%.'],
+  sInv:['كفاءة الانفرتر %','Inverter efficiency %'],sRt:['كفاءة شحن وتفريغ البطارية %','Battery round-trip efficiency %'],
+  sSim:['الأحمال اللي تشتغل سوا %','Loads running at the same time %'],hSim:['تحدد حجم الانفرتر.','Sets the inverter size.'],
+  savedLocal:['انحفظ على هذا الجهاز بس.','Saved on this device only.'],saving:['جاري الحفظ…','Saving…'],saved:['انحفظ.','Saved.'],
+  conflict:['أكو تعديل ثاني انحفظ بنفس الوقت؛ الصفحة رجعت تحمّل.','Another edit was saved at the same time; the page reloaded.'],
+  noPerm:['ما عندك صلاحية تعديل؛ انحفظ على هذا الجهاز بس.',"You don't have edit access; saved on this device only."],
+  failSave:['ما انحفظ بالصفحة؛ انحفظ على هذا الجهاز بس.',"Couldn't save to the page; saved on this device only."],
+  unsaved:['أكو تعديلات ما انحفظت.','You have unsaved changes.'],
+  copied:['انسخ.','Copied.'],copyFail:['ما انسخ تلقائياً؛ افتح "نص العرض" وانسخه.','Could not copy automatically; open "Quote text" and copy it.']
+};
+const t=(k,...a)=>{const p=T[k];if(!p)return k;const v=p[EN()?1:0];return typeof v==='function'?v(...a):v};
+
+/* ---------- reference data ---------- */
+// governorate, sun hours: summer, autumn, winter, spring, English name
+const GOV=[["بغداد",8.32,5.22,3.69,6.98,"Baghdad"],["البصرة",8.41,5.68,4.2,7.26,"Basra"],["نينوى",8.36,4.98,3.17,6.54,"Nineveh"],["أربيل",8.61,5,3.02,6.57,"Erbil"],["السليمانية",8.56,5.19,3.31,6.75,"Sulaymaniyah"],["دهوك",8.58,4.99,3.26,6.73,"Duhok"],["حلبجة",8.56,5.19,3.31,6.75,"Halabja"],["كركوك",8.5,5.12,3.43,6.85,"Kirkuk"],["صلاح الدين",8.58,5.23,3.6,7.02,"Saladin"],["ديالى",8.32,5.22,3.69,6.98,"Diyala"],["الأنبار",8.32,5.16,3.75,7.03,"Anbar"],["بابل",8.29,5.31,3.74,7.09,"Babylon"],["كربلاء",8.29,5.31,3.74,7.09,"Karbala"],["النجف",8.29,5.31,3.74,7.09,"Najaf"],["واسط",8.33,5.29,3.73,7.08,"Wasit"],["القادسية",8.22,5.26,3.81,7.08,"Al-Qadisiyah"],["ميسان",8.32,5.38,3.83,6.99,"Maysan"],["ذي قار",8.31,5.38,3.85,7.13,"Dhi Qar"],["المثنى",8.18,5.32,3.87,7.09,"Muthanna"]];
+const SEAS=[["1","الصيف","Summer"],["4","الربيع","Spring"],["2","الخريف","Autumn"],["3","الشتاء","Winter"],["0","معدل السنة","Annual average"]];
+// device, watts, start surge, duty, day h, night h, English name, icon
+const PRE=[["سبلت 1 طن انفرتر",1000,1.5,.7,8,4,"Inverter split AC 1 ton","ac"],["سبلت 1.5 طن انفرتر",1500,1.5,.7,8,4,"Inverter split AC 1.5 ton","ac"],["سبلت 2 طن انفرتر",2000,1.5,.7,8,4,"Inverter split AC 2 ton","ac"],["سبلت 1.5 طن عادي",1800,3,.85,8,4,"Standard split AC 1.5 ton","ac"],["مبردة هواء",250,2,1,10,6,"Evaporative air cooler","cooler"],["ثلاجة",200,3,.45,12,12,"Fridge","fridge"],["مجمدة",250,3,.5,12,12,"Freezer","fridge"],["مضخة ماء 1 حصان",750,3,1,1,0,"Water pump 1 HP","pump"],["غسالة",500,2,1,1,0,"Washing machine","washer"],["تلفزيون",100,1,1,4,4,"TV","tv"],["إنارة LED (لمبة)",12,1,1,0,6,"LED light (bulb)","light"],["مروحة سقفية",75,1.5,1,6,6,"Ceiling fan","fan"],["راوتر وكاميرات",25,1,1,12,12,"Router & cameras","router"],["كمبيوتر",150,1,1,6,2,"Computer","pc"],["مكوى",1200,1,1,.5,0,"Iron","iron"],["مايكروويف",1200,1,1,.25,0,"Microwave","micro"]];
+const TIERS=[{k:"اقتصادي",en:"Economy",pv:1,bat:.5,inv:1},{k:"متوازن",en:"Balanced",pv:1.15,bat:1,inv:1},{k:"مريح",en:"Comfort",pv:1.35,bat:1.3,inv:1.25}];
+// saved names stay as typed; the built-in defaults are shown in the current language
+const DN=[["أبو علي","Abu Ali"],["جهاز","Device"],["لوح جديد","New panel"],["انفرتر جديد","New inverter"],["بطارية جديدة","New battery"],["شركة الطاقة الشمسية","Solar Energy Co."],["السعر يشمل النصب والتشغيل. العرض صالح لمدة 7 أيام.","Price includes installation and commissioning. Quote valid for 7 days."],["د.ع","IQD"],["هيكل ونصب (لكل لوح)","Mounting & installation (per panel)"],["وايرات وقواطع وحمايات","Cables, breakers & protection"],["لوح 585 واط","585 W panel"],["لوح 620 واط","620 W panel"],["لوح 450 واط","450 W panel"],["انفرتر هايبرد 3.6 كيلو","Hybrid inverter 3.6 kW"],["انفرتر هايبرد 6 كيلو","Hybrid inverter 6 kW"],["انفرتر هايبرد 8 كيلو","Hybrid inverter 8 kW"],["انفرتر هايبرد 10 كيلو","Hybrid inverter 10 kW"],["انفرتر هايبرد 12 كيلو","Hybrid inverter 12 kW"],["بطارية ليثيوم 5 كيلو (48V 100Ah)","Lithium battery 5 kWh (48V 100Ah)"],["بطارية ليثيوم 10 كيلو (48V 200Ah)","Lithium battery 10 kWh (48V 200Ah)"],["بطارية ليثيوم 16 كيلو","Lithium battery 16 kWh"],...PRE.map(p=>[p[0],p[6]])];
+const tn=s=>{const i=EN()?0:1,r=DN.find(p=>p[i]===s);return r?r[1-i]:(s??'')};
+const govN=g=>EN()?g[5]:g[0];
+const seasN=v=>{const s=SEAS.find(x=>x[0]===String(v))||SEAS[0];return EN()?s[2]:s[1]};
+const tierN=x=>EN()?x.en:x.k;
+
 let DATA=JSON.parse($('#store').textContent);
 const loc=LS.get('solar-data');if(loc&&loc.calc&&(loc.ts||0)>(DATA.ts||0))DATA=loc;
 let art=null,draft=null,CUR=null,tm=0;
 const mk=p=>({n:p[0],q:1,w:p[1],s:p[2],s0:p[2],du:p[3],d:p[4],nh:p[5]});
 const sample=()=>({sample:true,opt:1,view:'design',cust:{name:'أبو علي',phone:'',gov:'بغداد',season:'1'},loads:[[1,2],[5,1],[9,1],[10,10],[11,3],[7,1],[8,1],[12,1]].map(([k,q])=>({...mk(PRE[k]),q}))});
 const f1=v=>(Math.round(v*10)/10).toLocaleString('en-US');
-const money=v=>{const s=Math.round(v).toLocaleString('en-US');return DATA.company.cur==='$'?'$'+s:s+' '+DATA.company.cur};
-const invL=o=>o.iv?(o.iv.c>1?o.iv.c+' × ':'')+o.iv.v.kw+' كيلو':'ماكو انفرتر';
-const batL=o=>o.bk?'بطارية '+f1(o.bk)+' كيلوواط ساعة':'بدون بطارية';
-const specs=o=>`${o.n} لوح ${o.p.w} واط (${f1(o.kwp)} كيلوواط) · انفرتر ${invL(o)} · ${batL(o)} · يغطي الليل ${Math.round(o.cover*100)}%`;
+const money=v=>{const s=Math.round(v).toLocaleString('en-US');return DATA.company.cur==='$'?'$'+s:s+' '+tn(DATA.company.cur)};
+const moneyH=v=>`<bdi class="num">${esc(money(v))}</bdi>`;
+const invL=o=>o.iv?(o.iv.c>1?o.iv.c+' × ':'')+o.iv.v.kw+' '+t('kWS'):t('noInv');
+const batL=o=>o.bk?t('batL',f1(o.bk)):t('noBat');
+const specs=o=>t('specs',o.n,o.p.w,f1(o.kwp),invL(o),batL(o),Math.round(o.cover*100));
 const saveDraftSoon=()=>{clearTimeout(tm);tm=setTimeout(()=>LS.set('solar-draft',draft),400)};
+addEventListener('pagehide',()=>{if(draft){clearTimeout(tm);LS.set('solar-draft',draft)}});
+const ICX='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 
 function compute(){
   const C=DATA.calc,g=GOV.find(x=>x[0]===draft.cust.gov)||GOV[0],si=+draft.cust.season||0;
@@ -220,35 +430,93 @@ function compute(){
   const pickInv=(need,kwp)=>{if(!invs.length)return null;const v=invs.find(v=>v.kw>=need&&pvMax(v)>=kwp);if(v)return{v,c:1};const L=invs[invs.length-1];return{v:L,c:Math.ceil(Math.max(need/L.kw,kwp/pvMax(L)))}};
   const pickBat=need=>{if(need<=0)return null;let best=null;for(const b of DATA.batteries){if(!(+b.kwh>0))continue;const c=Math.ceil(need/b.kwh-1e-9),cost=c*(+b.price||0);if(!best||cost<best.cost||(cost===best.cost&&c<best.c))best={b,c,cost}}return best};
   const ps=[g[1],g[4],g[2],g[3]];
-  const opts=(p&&+p.w>0)?TIERS.map(t=>{
-    const n=Math.max(1,Math.ceil(pvReq*t.pv*1000/p.w-1e-9)),kwp=n*p.w/1000,iv=pickInv(invReq*t.inv,kwp),bt=pickBat(batReq*t.bat),bk=bt?bt.c*bt.b.kwh:0;
+  const opts=(p&&+p.w>0)?TIERS.map(tr=>{
+    const n=Math.max(1,Math.ceil(pvReq*tr.pv*1000/p.w-1e-9)),kwp=n*p.w/1000,iv=pickInv(invReq*tr.inv,kwp),bt=pickBat(batReq*tr.bat),bk=bt?bt.c*bt.b.kwh:0;
     const items=[[p.name,n,+p.price||0]];
     if(iv)items.push([iv.v.name,iv.c,+iv.v.price||0]);
     if(bt)items.push([bt.b.name,bt.c,+bt.b.price||0]);
     items.push(['هيكل ونصب (لكل لوح)',n,+C.inst||0],['وايرات وقواطع وحمايات',1,Math.round(kwp*(+C.acc||0))]);
-    return{t,n,p,kwp,iv,bt,bk,items,total:items.reduce((a,i)=>a+i[1]*i[2],0),cover:en>0?Math.min(1,bk*C.dod/100*C.inv/100/(en/1000)):1,prod:ps.map(x=>kwp*x*C.pr/100)};
+    return{t:tr,n,p,kwp,iv,bt,bk,items,total:items.reduce((a,i)=>a+i[1]*i[2],0),cover:en>0?Math.min(1,bk*C.dod/100*C.inv/100/(en/1000)):1,prod:ps.map(x=>kwp*x*C.pr/100)};
   }):[];
   return{ed,en,run,P,g,si,opts};
 }
 
+let SCENE='day';
+const ICO={
+  ac:'<path d="M3 6.5h18v7H3zM6 10.5h12M7.5 17l-1 3M12 17v3M16.5 17l1 3"/>',
+  cooler:'<path d="M6 3h12v18H6zM9 7h6M9 10.5h6M9 14h6M9 17.5h6"/>',
+  fridge:'<path d="M7 2.5h10v19H7zM7 10h10M10 5.5v2M10 12.5v3"/>',
+  pump:'<circle cx="14" cy="13" r="5"/><path d="M2.5 13H9M14 8V4h4.5M14 13h.01"/>',
+  washer:'<path d="M5 3h14v18H5zM5 7h14M8 5h.01"/><circle cx="12" cy="14" r="4"/>',
+  tv:'<path d="M3 5h18v12H3zM8 21h8M12 17v4"/>',
+  light:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+  fan:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="6.6" rx="2.3" ry="4.3"/><ellipse cx="12" cy="6.6" rx="2.3" ry="4.3" transform="rotate(120 12 12)"/><ellipse cx="12" cy="6.6" rx="2.3" ry="4.3" transform="rotate(240 12 12)"/>',
+  router:'<path d="M3 13h18v6H3zM7 16h.01M11 16h.01M7 13 5.5 6M17 13l1.5-7"/>',
+  pc:'<path d="M4.5 5h15v10h-15zM2.5 19h19"/>',
+  iron:'<path d="M3.5 17.5h17l-1.2-5A5 5 0 0 0 14.4 8.5H8M8 8.5c0-2 1-3.5 3.5-3.5h3"/>',
+  micro:'<path d="M2.5 5h19v14h-19zM5.5 8h10v8h-10zM18.5 9v.01M18.5 13v.01"/>',
+  plug:'<path d="M9 2.5v5M15 2.5v5M6 7.5h12v4a6 6 0 0 1-12 0zM12 17.5v4"/>'};
+const typ=l=>{const p=PRE.find(p=>p[0]===l.n||p[6]===l.n);return p?p[7]:'plug'};
+const R=v=>Math.round(v*10)/10;
+const leaf=(cx,cy,ex,ey,arch)=>{const L=Math.hypot(ex-cx,ey-cy),nx=-(ey-cy)/L,ny=(ex-cx)/L,w=L*.15,qx=(cx+ex)/2,qy=(cy+ey)/2-arch;return`<path class="leaf" d="M${cx} ${cy}Q${R(qx+nx*w)} ${R(qy+ny*w)} ${ex} ${ey}Q${R(qx-nx*w)} ${R(qy-ny*w)} ${cx} ${cy}Z"/>`};
+const STARS=[[118,26],[150,44],[208,72],[258,30],[330,56],[392,26],[452,74],[512,40],[566,72],[604,28],[184,112],[546,120],[300,96],[24,150],[620,150]];
+function sceneCap(o){const night=SCENE==='night',p=Math.round(o.cover*100);return night?(o.bt?(p>=100?t('capNight'):t('capNightP',p)):t('capNightNB')):(o.bt?t('capDay'):t('capDayNB'))}
 function drawSys(){
-  const s=$('#sys'),W=s.clientWidth,H=s.clientHeight,o=CUR&&CUR.opts[draft.opt];
-  if(!W||!H||!o){s.innerHTML='';return}
-  const n=o.n,top=44,ah=H*.5-top-6;let cw=40,ch=0,gp=0,cols=1,rows=1;
-  for(;cw>=6;cw--){ch=cw*1.55;gp=Math.max(2,Math.round(cw*.16));cols=Math.min(n,Math.max(1,Math.floor((W-32+gp)/(cw+gp))));rows=Math.ceil(n/cols);if(rows*(ch+gp)-gp<=ah)break}
-  cols=Math.ceil(n/rows);
-  const gw=cols*(cw+gp)-gp,gh=rows*(ch+gp)-gp,x0=(W-gw)/2,y0=top+(ah-gh)/2,cx=W/2;
-  let h=`<text class="big" x="${cx}" y="28" text-anchor="middle">${o.n} لوح × ${esc(o.p.w)} واط = ${f1(o.kwp)} كيلوواط</text>`;
-  for(let i=0;i<n;i++){const x=x0+(i%cols)*(cw+gp),y=y0+Math.floor(i/cols)*(ch+gp);h+=`<rect class="pv" x="${x}" y="${y}" width="${cw}" height="${ch}" rx="2"/><path class="pvl" d="M${x+cw/2} ${y}V${y+ch}M${x} ${y+ch/3}H${x+cw}M${x} ${y+ch*2/3}H${x+cw}"/>`}
-  const ny=H*.5+58,iw=W<420?88:104,hx=Math.max(50,W*.16),bx=Math.min(W-64,W*.84);
-  const w1=`M${cx} ${y0+gh+6}V${ny-30}`,w2=`M${cx-iw/2} ${ny}H${hx+34}`,w3=`M${cx+iw/2} ${ny}H${bx-36}`;
-  h+=`<path class="wire" d="${w1}${w2}${w3}"/><path class="flow" d="${w1}"/><path class="flow" d="${w2}"/>${o.bt?`<path class="flow" d="${w3}"/>`:''}`;
-  h+=`<rect class="box" x="${cx-iw/2}" y="${ny-30}" width="${iw}" height="60" rx="10"/><text class="in mut" x="${cx}" y="${ny-6}" text-anchor="middle">انفرتر</text><text class="in big" x="${cx}" y="${ny+17}" text-anchor="middle">${esc(invL(o))}</text>`;
-  h+=`<path class="home" d="M${hx-30} ${ny-2}L${hx} ${ny-30}L${hx+30} ${ny-2}V${ny+28}H${hx-30}Z"/><rect x="${hx-8}" y="${ny+10}" width="16" height="18" rx="1" fill="#ffbf1f"/>`;
-  h+=`<text x="${hx}" y="${ny+52}" text-anchor="middle">الأحمال</text><text class="mut" x="${hx}" y="${ny+72}" text-anchor="middle">ذروة ${f1(CUR.run/1000)} كيلو</text>`;
-  const k=o.bt?Math.min(o.bt.c,5):0;
-  if(k){for(let j=0;j<k;j++)h+=`<rect class="bat" x="${bx-30}" y="${ny+28-(j+1)*13}" width="60" height="10" rx="2"/>`;h+=`<text x="${bx}" y="${ny+52}" text-anchor="middle">${o.bt.c===1?'بطارية وحدة':o.bt.c===2?'بطاريتين':o.bt.c+' بطاريات'}</text><text class="mut" x="${bx}" y="${ny+72}" text-anchor="middle">${f1(o.bk)} كيلوواط ساعة</text>`}
-  else h+=`<rect x="${bx-30}" y="${ny-12}" width="60" height="40" rx="4" fill="none" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="${bx}" y="${ny+52}" text-anchor="middle">بدون بطارية</text>`;
+  const s=$('#sys'),o=CUR&&CUR.opts[draft.opt];
+  if(!o){s.innerHTML='';return}
+  const night=SCENE==='night',bat=!!o.bt,on=!night||bat;
+  s.setAttribute('class',night?(bat?'night':'night off'):'day');
+  s.setAttribute('aria-label',`${t('sysAria')}: ${specs(o)}. ${sceneCap(o)}`);
+  $('#sceneCap').textContent=sceneCap(o);
+  for(const b of document.querySelectorAll('[data-sc]'))b.setAttribute('aria-pressed',String(b.dataset.sc===SCENE));
+  // panel array on the roof frame
+  const n=o.n,rows=n<=10?1:n<=24?2:3,cols=Math.ceil(n/rows),gp=cols>14?2:3,AW=286;
+  const pw=Math.min(34,(AW-(cols-1)*gp)/cols),ph=Math.min(pw*1.25,86/rows-5),ab=196;
+  const rowW=c=>c*pw+(c-1)*gp,ax0=132+(AW-rowW(cols))/2,ax1=ax0+rowW(cols),ayT=ab-rows*(ph+5)+5;
+  const wire=(d,mode)=>`<path class="wire" d="${d}"/>`+(mode?`<path class="glowl" filter="url(#glow)" d="${d}"/><path class="flow${mode==='rev'?' rev':''}" d="${d}"/>`:'');
+  let h=`<defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sk1"/><stop offset="1" class="sk2"/></linearGradient><radialGradient id="gSun"><stop offset="0" stop-color="#ffd36b" stop-opacity=".85"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient><linearGradient id="gBeam" gradientUnits="userSpaceOnUse" x1="70" y1="72" x2="${R((ax0+ax1)/2)}" y2="${ab}"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity=".1"/></linearGradient><radialGradient id="gLamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffc552" stop-opacity=".5"/><stop offset=".7" stop-color="#ffb020" stop-opacity="0"/></radialGradient><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter><mask id="mMoon"><rect width="640" height="420" fill="#fff"/><circle cx="88" cy="60" r="17" fill="#000"/></mask></defs><rect width="640" height="420" fill="url(#gSky)"/>`;
+  if(night){h+=STARS.map(([x,y],i)=>`<circle class="star" cx="${x}" cy="${y}" r="${i%3?1:1.5}" opacity="${i%2?.55:.9}"/>`).join('')+`<circle class="moon" cx="76" cy="70" r="20" mask="url(#mMoon)"/>`}
+  else{h+=`<path d="M92 52L${R(ax1)} ${R(ayT)}L${R(ax0)} ${ab+4}L50 94Z" fill="url(#gBeam)"/><circle cx="70" cy="72" r="62" fill="url(#gSun)"/>`;
+    for(let i=0;i<12;i++){const a=i*Math.PI/6,c=Math.cos(a),si=Math.sin(a);h+=`<path class="ray" d="M${R(70+c*33)} ${R(72+si*33)}L${R(70+c*42)} ${R(72+si*42)}"/>`}
+    h+=`<circle class="sun" cx="70" cy="72" r="25"/>`}
+  // ground, equipment wall, house
+  h+=`<rect class="gnd" y="372" width="640" height="48"/><rect class="gnd2" y="372" width="640" height="3"/>`;
+  h+=`<rect class="wall" x="436" y="252" width="180" height="120"/><rect class="wall2" x="432" y="246" width="188" height="8" rx="1"/>`;
+  h+=`<rect class="wall" x="116" y="214" width="328" height="158"/><rect class="wall2" x="110" y="204" width="340" height="12" rx="1"/>`;
+  h+=`<rect class="room" x="134" y="230" width="292" height="128" rx="3"/>${night&&bat?'<rect x="134" y="230" width="292" height="128" rx="3" fill="url(#gLamp)"/>':''}<rect class="wall2" x="134" y="352" width="292" height="6"/>${night&&bat?'<rect class="lamp" x="268" y="230" width="24" height="3" rx="1"/>':''}`;
+  // date palm
+  h+=`<path class="trunk" d="M43 372Q47 312 58 252L66 252Q55 312 56 372Z"/>`;
+  for(let y=262;y<366;y+=13){const cx=49.5+(372-y)/120*12.5;h+=`<path class="ring" d="M${R(cx-4)} ${y}L${R(cx+4)} ${y-3}"/>`}
+  h+=[[16,272,30],[24,234,26],[50,208,16],[98,206,16],[128,230,26],[138,268,30],[60,286,6],[96,288,6]].map(([x,y,a])=>leaf(62,250,x-12,y,a)).join('');
+  h+=`<circle class="date" cx="57" cy="258" r="3.2"/><circle class="date" cx="64" cy="260" r="3.2"/><circle class="date" cx="60" cy="264" r="3.2"/>`;
+  // panels: back rows first so the front row covers their legs
+  let pv='';
+  for(let r=rows-1;r>=0;r--){
+    const cnt=r<rows-1?cols:n-(rows-1)*cols,x0=ax0+(rowW(cols)-rowW(cnt))/2,yb=ab-r*(ph+5),yt=yb-ph,x1=x0+rowW(cnt);
+    pv+=`<path class="leg" d="M${R(x0+pw*.4)} ${R(yb)}V206M${R(x1-pw*.4)} ${R(yb)}V206"/><path class="rail" d="M${R(x0-2)} ${R(yb+1.5)}H${R(x1+2)}"/>`;
+    pv+=`<g transform="translate(0 ${R(yb)}) skewX(-16) translate(0 ${R(-yb)})">`;
+    for(let i=0;i<cnt;i++){const x=R(x0+i*(pw+gp)),w=R(pw),hh=R(ph),y=R(yt);pv+=`<rect class="pv" x="${x}" y="${y}" width="${w}" height="${hh}" rx="1"/><path class="pvl" d="M${R(x+w/2)} ${y}v${hh}M${x} ${R(y+hh/3)}h${w}M${x} ${R(y+hh*2/3)}h${w}"/>`}
+    pv+='</g>';
+  }
+  h+=`<g class="pvg">${pv}</g>`;
+  // appliances inside, grouped by kind, biggest energy users first
+  const agg={};for(const l of draft.loads){const q=+l.q||0,w=+l.w||0,d=+l.d||0,nh=+l.nh||0;if(!q||!w||d+nh<=0)continue;const k=typ(l),a=agg[k]||(agg[k]={k,e:0,d:0,nh:0});a.e+=q*w*(+l.du||1)*(d+nh);a.d+=d;a.nh+=nh}
+  const nodes=Object.values(agg).sort((a,b)=>b.e-a.e).slice(0,5),k=nodes.length,nx=i=>k<2?268:R(170+i*(200/(k-1)));
+  const lit=a=>night?(bat&&a.nh>0):a.d>0;
+  if(k){h+=wire(`M402 254H${nx(0)}`,on?'fwd':'');nodes.forEach((a,i)=>{h+=wire(`M${nx(i)} 254V290`,lit(a)?'fwd':'')})}
+  h+=`<rect class="board" x="402" y="240" width="16" height="28" rx="2"/>`;
+  nodes.forEach((a,i)=>{const x=nx(i);h+=`<g class="${lit(a)?'':'dim'}"><circle class="node${lit(a)?' on':''}" cx="${x}" cy="312" r="21"/><g class="ico" transform="translate(${R(x-13.2)} 298.8) scale(1.1)">${ICO[a.k]}</g></g>`});
+  // wiring: panels → inverter → house, inverter ↔ battery
+  h+=wire(`M${R(ax1+4)} 190H486V268`,night?'':'fwd');
+  h+=wire('M458 300H430V254H418',on?'fwd':'');
+  if(bat)h+=wire('M514 318H530',night?'rev':'fwd');
+  h+=`<rect class="inv" x="458" y="268" width="56" height="64" rx="8"/><rect class="scr" x="467" y="279" width="38" height="17" rx="2"/><rect class="scrbar" x="472" y="285.5" width="${on?24:8}" height="4" rx="1"/><circle class="led${on?' on':''}" cx="486" cy="317" r="3"/>`;
+  if(bat){const c=o.bt.c,m=Math.min(c,3),lv=night?.4:.85;
+    for(let j=0;j<m;j++){const x=530+j*30;h+=`<rect class="batb" x="${x}" y="298" width="24" height="74" rx="5"/><rect class="batl" x="${x+8}" y="${R(364-54*lv)}" width="8" height="${R(54*lv)}" rx="2"/>`}
+    if(c>3)h+=`<text class="bx" x="574" y="288">×${c}</text>`}
+  else h+=`<rect class="nobat" x="538" y="314" width="56" height="58" rx="6"/>`;
+  // numbered callouts, explained in the legend under the drawing
+  h+=[[R(Math.max(24,ax0-22)),R(ayT+10)],[458,266],[614,292],[152,246]].map(([x,y],i)=>`<g class="co"><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y+1}">${i+1}</text></g>`).join('');
   s.innerHTML=h;
 }
 
@@ -256,87 +524,108 @@ function renderResult(){
   CUR=compute();
   const ok=!!(CUR&&CUR.opts.length);
   $('#empty').hidden=ok;$('#resBody').hidden=!ok;
-  if(!ok){$('#empty').textContent=CUR?'ماكو ألواح بصفحة القطع. أضف لوح واحد على الأقل.':'أضف أحمال الزبون حتى يطلع التصميم.';stick();return}
+  if(!ok){$('#empty').textContent=CUR?t('noPanels'):t('noLoads');stick();return}
   if(!(draft.opt>=0&&draft.opt<3))draft.opt=1;
-  const o=CUR.opts[draft.opt],c=draft.cust,sn=(SEAS.find(x=>x[0]===String(c.season))||SEAS[0])[1];
-  $('#rMeta').textContent=`${c.name||'زبون'} · ${CUR.g[0]} · تصميم على ${sn}`;
-  $('#rTitle').textContent=`${o.t.k}: ${money(o.total)}`;
+  const o=CUR.opts[draft.opt],c=draft.cust,gn=govN(CUR.g);
+  $('#rMeta').textContent=t('meta',tn(c.name)||t('cust'),gn,seasN(c.season));
+  $('#rTitle').innerHTML=`<span class="tier">${esc(tierN(o.t))}</span>${moneyH(o.total)}`;
   $('#rSub').textContent=specs(o);
-  $('#opts').innerHTML=CUR.opts.map((x,i)=>`<button type="button" class="opt" aria-pressed="${i===draft.opt}" data-o="${i}"><b>${x.t.k}</b><span class="num">${esc(money(x.total))}</span><small>${x.n} لوح · ${esc(invL(x))}<br>${x.bk?f1(x.bk)+' ك.و.س':'بدون بطارية'} · ليل ${Math.round(x.cover*100)}%</small></button>`).join('');
-  $('#kpis').innerHTML=[['احتياج النهار',f1(CUR.ed/1000),'كيلوواط ساعة'],['احتياج الليل',f1(CUR.en/1000),'كيلوواط ساعة'],['حمل الذروة',f1(CUR.run/1000),'كيلوواط'],['شمس التصميم',f1(CUR.P),'ساعة باليوم']].map(k=>`<div class="kpi"><span>${k[0]}</span><b class="num">${k[1]}</b><small>${k[2]}</small></div>`).join('');
+  $('#opts').innerHTML=CUR.opts.map((x,i)=>`<button type="button" class="opt" aria-pressed="${i===draft.opt}" data-o="${i}"><span class="ot">${esc(tierN(x.t))}</span><b class="num">${esc(money(x.total))}</b><small><span>${esc(t('panelsN',x.n))}</span><span>${esc(invL(x))}</span><span>${x.bk?f1(x.bk)+' '+esc(t('kWhS')):esc(t('noBat'))}</span><span>${esc(t('night'))} ${Math.round(x.cover*100)}%</span></small></button>`).join('');
+  const nDev=draft.loads.filter(l=>(+l.q||0)>0&&(+l.w||0)>0).length;
+  $('#legend').innerHTML=[[t('lgPanels'),t('arrayT',o.n,o.p.w,f1(o.kwp))],[t('lgInv'),invL(o)],[t('lgBat'),o.bt?`${t('batCount',o.bt.c)} · ${f1(o.bk)} ${t('kWh')}`:t('noBat')],[t('lgLoads'),`${t('devCount',nDev)} · ${t('peakL',f1(CUR.run/1000))}`]].map((x,i)=>`<li><span class="bd" aria-hidden="true">${i+1}</span><span>${esc(x[0])}</span><b>${esc(x[1])}</b></li>`).join('');
+  $('#kpis').innerHTML=[[t('dayNeed'),f1(CUR.ed/1000),t('kWh')],[t('nightNeed'),f1(CUR.en/1000),t('kWh')],[t('peak'),f1(CUR.run/1000),t('kW')],[t('sunH'),f1(CUR.P),t('hDay')]].map(k=>`<div><dt>${esc(k[0])}</dt><dd><b>${k[1]}</b><small>${esc(k[2])}</small></dd></div>`).join('');
   const need=(CUR.ed+CUR.en)/1000,mxv=Math.max(need,...o.prod)*1.08,di={1:0,4:1,2:2,3:3}[CUR.si];
-  $('#seas').innerHTML=['الصيف','الربيع','الخريف','الشتاء'].map((s,i)=>`<div class="srow${i===di?' on':''}"><span>${s}</span><div class="sbar"><i style="width:${(o.prod[i]/mxv*100).toFixed(1)}%"></i><b style="inset-inline-start:${(need/mxv*100).toFixed(1)}%"></b></div><span class="num">${f1(o.prod[i])}</span></div>`).join('');
-  $('#seasNote').textContent=`الأرقام كيلوواط ساعة باليوم. الخط الغامق = احتياج الزبون (${f1(need)}) بالأحمال اللي دخلتها.`+(o.prod[3]<need?' بالشتاء الإنتاج أقل منه، بس إذا السبلتات تطفى بالشتاء الاحتياج ينزل هواية.':'');
-  $('#bom').innerHTML=`<thead><tr><th>البند</th><th class="n">العدد</th><th class="n">السعر</th><th class="n">المجموع</th></tr></thead><tbody>${o.items.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${esc(money(r[2]))}</td><td class="n">${esc(money(r[1]*r[2]))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">المجموع</td><td class="n">${esc(money(o.total))}</td></tr></tfoot>`;
-  const co=DATA.company,L=[`عرض سعر منظومة طاقة شمسية - ${co.name}`];
-  if(co.phone)L.push(`هاتف: ${co.phone}`);
-  L.push(`الزبون: ${c.name||'-'} - ${CUR.g[0]}`,`الخيار: ${o.t.k}`,specs(o),'',...o.items.map(r=>`• ${r[1]} × ${r[0]} = ${money(r[1]*r[2])}`),'',`المجموع: ${money(o.total)}`);
-  if(co.notes)L.push('',co.notes);
+  $('#seas').innerHTML=['1','4','2','3'].map((v,i)=>`<div class="srow${i===di?' on':''}"><span>${esc(seasN(v))}</span><div class="sbar"><i style="width:${(o.prod[i]/mxv*100).toFixed(1)}%"></i><b style="inset-inline-start:${(need/mxv*100).toFixed(1)}%"></b></div><span class="num">${f1(o.prod[i])}</span></div>`).join('');
+  $('#seasNote').textContent=t('seasNote',f1(need))+(o.prod[3]<need?t('winterNote'):'');
+  $('#bom').innerHTML=`<thead><tr><th>${esc(t('item'))}</th><th class="n">${esc(t('qty'))}</th><th class="n">${esc(t('price'))}</th><th class="n">${esc(t('sub'))}</th></tr></thead><tbody>${o.items.map(r=>`<tr><td>${esc(tn(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${esc(money(r[2]))}</td><td class="n">${esc(money(r[1]*r[2]))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">${esc(t('total'))}</td><td class="n">${esc(money(o.total))}</td></tr></tfoot>`;
+  const co=DATA.company,L=[t('qTitle',tn(co.name))];
+  if(co.phone)L.push(`${t('phoneL')}: ${co.phone}`);
+  L.push(`${t('custL')}: ${tn(c.name)||'-'} - ${gn}`,`${t('optL')}: ${tierN(o.t)}`,specs(o),'',...o.items.map(r=>`• ${r[1]} × ${tn(r[0])} = ${money(r[1]*r[2])}`),'',`${t('total')}: ${money(o.total)}`);
+  if(co.notes)L.push('',tn(co.notes));
   const txt=L.join('\n'),ph=String(c.phone||'').replace(/\D/g,''),to=ph.startsWith('964')?ph:(ph.startsWith('0')&&ph.length>=10?'964'+ph.slice(1):'');
   $('#qText').value=txt;$('#wa').href=`https://wa.me/${to}?text=${encodeURIComponent(txt)}`;
-  $('#stickT').textContent=`${o.t.k} · ${money(o.total)} · ${o.n} لوح`;
+  $('#stickT').innerHTML=`${esc(tierN(o.t))} · ${moneyH(o.total)} · ${esc(t('panelsN',o.n))}`;
   stick();drawSys();
 }
 const stick=()=>{$('#stick').hidden=draft.view!=='design'||!(CUR&&CUR.opts.length)};
 const changed=()=>{renderResult();saveDraftSoon()};
 
 function renderCust(){
-  const c=draft.cust;$('#cName').value=c.name||'';$('#cPhone').value=c.phone||'';$('#cGov').value=c.gov;$('#cSeason').value=String(c.season);$('#sampleNote').hidden=!draft.sample;
+  const c=draft.cust;$('#cName').value=tn(c.name);$('#cPhone').value=c.phone||'';$('#cGov').value=c.gov;$('#cSeason').value=String(c.season);$('#sampleNote').hidden=!draft.sample;
 }
-const numF=(id,i,f,lab,v,cat)=>`<label class="f"><span>${lab}</span><input id="${id}" type="number" inputmode="decimal" min="0" step="any" data-i="${i}" data-f="${f}"${cat?` data-cat="${cat}"`:''} value="${esc(v)}"></label>`;
+const numF=(id,i,f,lab,v,cat)=>`<label class="f"><span>${esc(lab)}</span><input id="${id}" type="number" inputmode="decimal" min="0" step="any" data-i="${i}" data-f="${f}"${cat?` data-cat="${cat}"`:''} value="${esc(v)}"></label>`;
+const numI=(id,i,f,lab,v)=>`<input id="${id}" type="number" inputmode="decimal" min="0" step="any" data-i="${i}" data-f="${f}" aria-label="${esc(lab)}" value="${esc(v)}">`;
 function renderLoads(){
-  $('#loads').innerHTML=draft.loads.map((l,i)=>`<div class="ld"><div class="nm"><input id="l${i}n" aria-label="اسم الجهاز" data-i="${i}" data-f="n" value="${esc(l.n)}"><label class="mot"><input type="checkbox" id="l${i}m" data-i="${i}" data-f="m"${(+l.s||1)>1?' checked':''}>ماطور</label></div>${numF(`l${i}q`,i,'q','العدد',l.q)}${numF(`l${i}w`,i,'w','واط',l.w)}${numF(`l${i}d`,i,'d','نهار (ساعة)',l.d)}${numF(`l${i}h`,i,'nh','ليل (ساعة)',l.nh)}<button type="button" class="del" data-del="${i}" aria-label="حذف ${esc(l.n)}">×</button></div>`).join('')||'<p class="note">ماكو أحمال بعد. اختار جهاز من القائمة.</p>';
+  $('#lhead').hidden=!draft.loads.length;
+  $('#loads').innerHTML=draft.loads.map((l,i)=>{const nm=tn(l.n);return`<div class="ld"><div class="nm"><input id="l${i}n" aria-label="${esc(t('devName'))}" data-i="${i}" data-f="n" value="${esc(nm)}"><label class="mot"><input type="checkbox" id="l${i}m" data-i="${i}" data-f="m"${(+l.s||1)>1?' checked':''}>${esc(t('motor'))}</label><button type="button" class="del" data-del="${i}" aria-label="${esc(t('del',nm))}">${ICX}</button></div>${numI(`l${i}q`,i,'q',`${t('qty')} · ${nm}`,l.q)}${numI(`l${i}w`,i,'w',`${t('watt')} · ${nm}`,l.w)}${numI(`l${i}d`,i,'d',`${t('dayH')} · ${nm}`,l.d)}${numI(`l${i}h`,i,'nh',`${t('nightH')} · ${nm}`,l.nh)}</div>`}).join('')||`<p class="note">${esc(t('noLoadsYet'))}</p>`;
 }
-const PF={panels:[['w','واط'],['price','السعر']],inverters:[['kw','كيلوواط'],['pv','حد الألواح'],['price','السعر']],batteries:[['kwh','كيلوواط ساعة'],['price','السعر']]};
+const PF={panels:[['w','watt'],['price','fPrice']],inverters:[['kw','kW'],['pv','fPV'],['price','fPrice']],batteries:[['kwh','kWh'],['price','fPrice']]};
 function renderParts(){
   for(const cat of Object.keys(PF)){const fs=PF[cat];
-    $('#p-'+cat).innerHTML=DATA[cat].map((r,i)=>`<div class="ld" style="--c:${fs.length+(cat==='panels'?1:0)}"><div class="nm"><input id="p-${cat}-${i}-name" aria-label="الاسم" data-cat="${cat}" data-i="${i}" data-f="name" value="${esc(r.name)}"></div>${fs.map(([f,l])=>numF(`p-${cat}-${i}-${f}`,i,f,l,r[f],cat)).join('')}${cat==='panels'?`<label class="f rad"><span>افتراضي</span><input type="radio" id="p-panels-${i}-def" name="defp" data-cat="panels" data-i="${i}" data-f="def"${r.def?' checked':''}></label>`:''}<button type="button" class="del" data-delp="${cat}" data-i="${i}" aria-label="حذف ${esc(r.name)}">×</button></div>`).join('')||'<p class="note">ماكو قطع. أضف وحدة.</p>';
+    $('#p-'+cat).innerHTML=DATA[cat].map((r,i)=>{const nm=tn(r.name);return`<div class="pr" style="--c:${fs.length}"><div class="nm"><input id="p-${cat}-${i}-name" aria-label="${esc(t('pName'))}" data-cat="${cat}" data-i="${i}" data-f="name" value="${esc(nm)}">${cat==='panels'?`<label class="mot"><input type="radio" id="p-panels-${i}-def" name="defp" data-cat="panels" data-i="${i}" data-f="def"${r.def?' checked':''}>${esc(t('def'))}</label>`:''}<button type="button" class="del" data-delp="${cat}" data-i="${i}" aria-label="${esc(t('del',nm))}">${ICX}</button></div>${fs.map(([f,l])=>numF(`p-${cat}-${i}-${f}`,i,f,t(l),r[f],cat)).join('')}</div>`}).join('')||`<p class="note">${esc(t('noParts'))}</p>`;
   }
 }
-const SF=[['company.name','اسم الشركة','t'],['company.phone','رقم هاتف الشركة','t'],['company.cur','العملة','cur'],['company.notes','ملاحظات آخر عرض السعر','area','نص تجريبي، اكتب شروطك.'],['calc.inst','هيكل ونصب لكل لوح','n','بالعملة اللي اخترتها.'],['calc.acc','وايرات وحمايات لكل كيلوواط ألواح','n','بالعملة اللي اخترتها.'],['calc.pr','كفاءة المنظومة %','n','حرارة الصيف والغبار والوايرات تنقص الإنتاج؛ 75% رقم واقعي بالعراق.'],['calc.dod','عمق تفريغ البطارية %','n','ليثيوم 90%، أسيد 50%.'],['calc.inv','كفاءة الانفرتر %','n'],['calc.rt','كفاءة شحن وتفريغ البطارية %','n'],['calc.sim','الأحمال اللي تشتغل سوا %','n','تحدد حجم الانفرتر.']];
+const SF=[['company.name','sCo','t'],['company.phone','sPhone','t'],['company.cur','sCur','cur'],['company.notes','sNotes','area','hNotes'],['calc.inst','sInst','n','hCur'],['calc.acc','sAcc','n','hCur'],['calc.pr','sPr','n','hPr'],['calc.dod','sDod','n','hDod'],['calc.inv','sInv','n'],['calc.rt','sRt','n'],['calc.sim','sSim','n','hSim']];
 const getP=p=>p.split('.').reduce((o,k)=>o[k],DATA);
 function renderSet(){
-  $('#setF').innerHTML=SF.map(([p,l,t,hint])=>{const v=getP(p),id='s-'+p.replace('.','-');
-    const ctl=t==='cur'?`<select id="${id}" data-p="${p}"><option value="$"${v==='$'?' selected':''}>دولار $</option><option value="د.ع"${v==='د.ع'?' selected':''}>دينار عراقي</option></select>`:t==='area'?`<textarea id="${id}" data-p="${p}" rows="3">${esc(v)}</textarea>`:`<input id="${id}" data-p="${p}"${t==='n'?' type="number" inputmode="decimal" min="0" step="any"':''} value="${esc(v)}">`;
-    return`<div><label class="f"><span>${l}</span>${ctl}</label>${hint?`<p class="note">${hint}</p>`:''}</div>`}).join('');
+  $('#setF').innerHTML=SF.map(([p,l,ty,hint])=>{const v=getP(p),id='s-'+p.replace('.','-'),sv=ty==='n'?v:tn(v);
+    const ctl=ty==='cur'?`<select id="${id}" data-p="${p}"><option value="$"${v==='$'?' selected':''}>${esc(t('usd'))}</option><option value="د.ع"${v==='د.ع'?' selected':''}>${esc(t('iqd'))}</option></select>`:ty==='area'?`<textarea id="${id}" data-p="${p}" rows="3">${esc(sv)}</textarea>`:`<input id="${id}" data-p="${p}"${ty==='n'?' type="number" inputmode="decimal" min="0" step="any"':''} value="${esc(sv)}">`;
+    return`<div><label class="f"><span>${esc(t(l))}</span>${ctl}</label>${hint?`<p class="note">${esc(t(hint))}</p>`:''}</div>`}).join('');
 }
-const msg=t=>document.querySelectorAll('.saveMsg').forEach(x=>x.textContent=t);
+const msg=k=>document.querySelectorAll('.saveMsg').forEach(x=>x.textContent=k?t(k):'');
 async function persist(){
   DATA.ts=Date.now();LS.set('solar-data',DATA);LS.set('solar-draft',draft);
-  if(!art){msg('انحفظ على هذا الجهاز بس.');return}
-  msg('جاري الحفظ…');
+  if(!art){msg('savedLocal');return}
+  msg('saving');
   try{
     const c=PRISTINE.cloneNode(true);
-    for(const a of [...c.attributes])if(a.name!=='lang'&&a.name!=='dir')c.removeAttribute(a.name);
+    for(const a of [...c.attributes])c.removeAttribute(a.name);
+    c.setAttribute('lang','ar');c.setAttribute('dir','rtl');
     c.querySelectorAll('head>*').forEach(x=>{if(!x.hasAttribute('data-own')&&!/^(META|TITLE)$/.test(x.tagName))x.remove()});
     c.querySelectorAll('body>*').forEach(x=>{if(!x.hasAttribute('data-own'))x.remove()});
     c.querySelector('#store').textContent=JSON.stringify(DATA).replace(/</g,'\\u003c');
-    await art.publish('<!DOCTYPE html>\n'+c.outerHTML);msg('انحفظ.');
-  }catch(e){const k=e&&(e.code||e.name||e.message);msg(k==='conflict'?'أكو تعديل ثاني انحفظ بنفس الوقت؛ الصفحة رجعت تحمّل.':(k==='not_granted'||k==='not_writer')?'ما عندك صلاحية تعديل؛ انحفظ على هذا الجهاز بس.':'ما انحفظ بالصفحة؛ انحفظ على هذا الجهاز بس.')}
+    await art.publish('<!DOCTYPE html>\n'+c.outerHTML);msg('saved');
+  }catch(e){const k=e&&(e.code||e.name||e.message);msg(k==='conflict'?'conflict':(k==='not_granted'||k==='not_writer')?'noPerm':'failSave')}
 }
 function show(v){
   draft.view=v;
-  for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',String(b.dataset.v===v));
+  for(const b of document.querySelectorAll('.tabs button'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   for(const k of ['design','parts','set'])$('#v-'+k).hidden=k!==v;
   stick();if(v==='design')drawSys();saveDraftSoon();
 }
 
+/* ---------- theme ---------- */
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const curTheme=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light');
+const themeBtn=()=>{const d=curTheme()==='dark',b=$('#themeB');b.dataset.cur=d?'dark':'light';b.setAttribute('aria-label',t(d?'toLight':'toDark'));b.title=t(d?'toLight':'toDark')};
+$('#themeB').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;LS.set('solar-theme',n);themeBtn()});
+mq.addEventListener?.('change',themeBtn);
+
+function applyLang(){
+  const h=document.documentElement;h.lang=LANG;h.dir=EN()?'ltr':'rtl';document.title=t('docTitle');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-t-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.tAria)));
+  const lb=$('#langB');$('#langL').textContent=EN()?'عربي':'English';lb.lang=EN()?'ar':'en';
+  $('#cGov').innerHTML=GOV.map(g=>`<option value="${esc(g[0])}">${esc(govN(g))}</option>`).join('');
+  $('#cSeason').innerHTML=SEAS.map(s=>`<option value="${s[0]}">${esc(EN()?s[2]:s[1])}</option>`).join('');
+  $('#addPre').innerHTML=`<option value="">${esc(t('addPreOpt'))}</option>`+PRE.map((p,i)=>`<option value="${i}">${esc(EN()?p[6]:p[0])} (${p[1]} ${esc(t('W'))})</option>`).join('');
+  $('#coName').textContent=tn(DATA.company.name);
+  msg('');$('#copyMsg').textContent='';themeBtn();
+}
+const renderAll=()=>{applyLang();renderCust();renderLoads();renderParts();renderSet();renderResult()};
+$('#langB').addEventListener('click',()=>{LANG=EN()?'ar':'en';LS.set('solar-lang',LANG);renderAll();show(draft.view||'design')});
+
 function init(){
-  $('#cGov').innerHTML=GOV.map(g=>`<option>${g[0]}</option>`).join('');
-  $('#cSeason').innerHTML=SEAS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
-  $('#addPre').innerHTML='<option value="">اختار جهاز…</option>'+PRE.map((p,i)=>`<option value="${i}">${p[0]} (${p[1]} واط)</option>`).join('');
-  $('#coName').textContent=DATA.company.name;
-  renderCust();renderLoads();renderParts();renderSet();renderResult();show(draft.view||'design');
-  const ro=new ResizeObserver(()=>drawSys());ro.observe($('#sys'));
+  renderAll();show(draft.view||'design');
 }
 
-const onCust=e=>{const t=e.target,c=draft.cust;
-  if(t.id==='cName'){c.name=t.value;draft.sample=false;$('#sampleNote').hidden=true}
-  else if(t.id==='cPhone')c.phone=t.value;else if(t.id==='cGov')c.gov=t.value;else if(t.id==='cSeason')c.season=t.value;else return;
+const onCust=e=>{const el=e.target,c=draft.cust;
+  if(el.id==='cName'){c.name=el.value;draft.sample=false;$('#sampleNote').hidden=true}
+  else if(el.id==='cPhone')c.phone=el.value;else if(el.id==='cGov')c.gov=el.value;else if(el.id==='cSeason')c.season=el.value;else return;
   changed()};
 for(const id of ['cName','cPhone','cGov','cSeason']){$('#'+id).addEventListener('input',onCust);$('#'+id).addEventListener('change',onCust)}
-const onLoad=e=>{const t=e.target,f=t.dataset.f,l=draft.loads[+t.dataset.i];if(!f||!l)return;
-  if(f==='m')l.s=t.checked?((+l.s0||1)>1?l.s0:3):1;else l[f]=f==='n'?t.value:(t.value===''?'':+t.value);
+const onLoad=e=>{const el=e.target,f=el.dataset.f,l=draft.loads[+el.dataset.i];if(!f||!l)return;
+  if(f==='m')l.s=el.checked?((+l.s0||1)>1?l.s0:3):1;else l[f]=f==='n'?el.value:(el.value===''?'':+el.value);
   draft.sample=false;changed()};
 $('#loads').addEventListener('input',onLoad);$('#loads').addEventListener('change',onLoad);
 $('#loads').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;draft.loads.splice(+b.dataset.del,1);renderLoads();changed()});
@@ -344,19 +633,20 @@ $('#addPre').addEventListener('change',e=>{const v=e.target.value;if(v==='')retu
 $('#addCus').addEventListener('click',()=>{draft.loads.push({n:'جهاز',q:1,w:100,s:1,s0:1,du:1,d:4,nh:0});renderLoads();changed();const r=$('#l'+(draft.loads.length-1)+'n');if(r){r.focus();r.select()}});
 $('#newC').addEventListener('click',()=>{draft={sample:false,opt:1,view:'design',cust:{name:'',phone:'',gov:draft.cust.gov,season:'1'},loads:[]};renderCust();renderLoads();changed()});
 $('#sampleC').addEventListener('click',()=>{draft=sample();renderCust();renderLoads();changed()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc===SCENE)return;SCENE=b.dataset.sc;drawSys()});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;draft.opt=+b.dataset.o;changed()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
-const dirty=()=>{msg('أكو تعديلات ما انحفظت.');renderResult()};
-const onPart=e=>{const t=e.target,cat=t.dataset.cat;if(!cat)return;const r=DATA[cat][+t.dataset.i];if(!r)return;const f=t.dataset.f;
-  if(f==='def'){DATA.panels.forEach(p=>p.def=false);r.def=true}else r[f]=f==='name'?t.value:(t.value===''?'':+t.value);dirty()};
+const dirty=()=>{msg('unsaved');renderResult()};
+const onPart=e=>{const el=e.target,cat=el.dataset.cat;if(!cat)return;const r=DATA[cat][+el.dataset.i];if(!r)return;const f=el.dataset.f;
+  if(f==='def'){DATA.panels.forEach(p=>p.def=false);r.def=true}else r[f]=f==='name'?el.value:(el.value===''?'':+el.value);dirty()};
 $('#v-parts').addEventListener('input',onPart);$('#v-parts').addEventListener('change',onPart);
 $('#v-parts').addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-delp]');
   if(a){const c=a.dataset.add;DATA[c].push(c==='panels'?{name:'لوح جديد',w:550,price:0,def:!DATA.panels.length}:c==='inverters'?{name:'انفرتر جديد',kw:5,pv:6.5,price:0}:{name:'بطارية جديدة',kwh:5,price:0});renderParts();dirty()}
   if(d){const c=d.dataset.delp;DATA[c].splice(+d.dataset.i,1);if(c==='panels'&&DATA.panels.length&&!DATA.panels.some(p=>p.def))DATA.panels[0].def=true;renderParts();dirty()}});
-const onSet=e=>{const t=e.target,p=t.dataset.p;if(!p)return;const [a,b]=p.split('.');DATA[a][b]=a==='calc'?(t.value===''?0:+t.value):t.value;if(p==='company.name')$('#coName').textContent=t.value;dirty()};
+const onSet=e=>{const el=e.target,p=el.dataset.p;if(!p)return;const [a,b]=p.split('.');DATA[a][b]=a==='calc'?(el.value===''?0:+el.value):el.value;if(p==='company.name')$('#coName').textContent=el.value;dirty()};
 $('#setF').addEventListener('input',onSet);$('#setF').addEventListener('change',onSet);
 $('#saveParts').addEventListener('click',persist);$('#saveSet').addEventListener('click',persist);
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#qText').value);$('#copyMsg').textContent='انسخ.'}catch(e){$('#copyMsg').textContent='ما انسخ تلقائياً؛ افتح "نص العرض" وانسخه.';$('details').open=true}});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#qText').value);$('#copyMsg').textContent=t('copied')}catch(e){$('#copyMsg').textContent=t('copyFail');$('details').open=true}});
 $('#stickB').addEventListener('click',()=>$('#res').scrollIntoView({behavior:'smooth',block:'start'}));
 
 const start=d=>{draft=(d&&d.cust&&Array.isArray(d.loads))?d:((()=>{const x=LS.get('solar-draft');return x&&x.cust&&Array.isArray(x.loads)?x:sample()})());init()};
