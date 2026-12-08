@@ -7,12 +7,13 @@
 <script data-own>try{var h=document.documentElement,th=JSON.parse(localStorage.getItem('solar-theme')),lg=JSON.parse(localStorage.getItem('solar-lang'));if(th==='light'||th==='dark')h.dataset.theme=th;if(lg==='en'){h.lang='en';h.dir='ltr'}}catch(e){}</script>
 <link data-own rel="preconnect" href="https://fonts.googleapis.com">
 <link data-own rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link data-own rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap">
+<link data-own rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..700&family=Rubik:wght@400..600&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
 <style data-own>
 /* VOICE an installer's sizing tool, opened in front of the customer
    WORLD sun on night ink: amber is energy, deep blue is the photovoltaic cell, the rest stays quiet
    PICTURE the proposed system drawn live on a stage: every panel, the inverter, the battery stack, the house
-   TYPE Alexandria (display, numbers) + Rubik (text); both carry Arabic and Latin
+   TYPE Alexandria (display, numbers) + Rubik (text); both carry Arabic and Latin.
+        The printed quote can use Noto Naskh Arabic, the formal naskh of official letters
    LAYOUT laptop: inputs beside the live proposal; phone: proposal first, then inputs */
 :root{color-scheme:light dark;
   --bg:light-dark(#f4f2ec,#0a0c11);
@@ -313,6 +314,24 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 .pd-fine{margin-top:10px!important;color:#5a5f6b;font-size:10px}
 .pd-sig{display:flex;justify-content:space-between;gap:40px;margin-top:30px;break-inside:avoid}
 .pd-sig span{flex:1;border-top:1px solid #8b909c;padding-top:4px;color:#5a5f6b;font-size:10.5px}
+.pd.formal{--fd:"Noto Naskh Arabic","Rubik","Alexandria",sans-serif;--fb:"Noto Naskh Arabic","Rubik","Alexandria",sans-serif;font-size:13px;line-height:1.42}
+.pd.formal th,.pd.formal td{padding:2.5px 4px}
+.pd.formal .pd-loads li{padding:1.5px 0}
+.pd.formal .pd-sec{margin-top:10px}
+.pd.formal .pd-cust{margin:10px 0;padding:7px 12px}
+.pd.formal .pd-sig{margin-top:22px}
+.pd.formal .pd-co h1{font-size:22px;font-weight:700}
+.pd.formal .pd-no h2{font-size:24px;font-weight:700}
+.pd.formal .pd-cust span,.pd.formal .pd-kv dt,.pd.formal th{font-size:11.5px}
+.pd.formal .pd-cust b,.pd.formal .pd-kv dd{font-size:14px;font-weight:700}
+.pd.formal .pd-tier{font-size:17px;font-weight:700}
+.pd.formal .pd-tot{font-size:34px}
+.pd.formal .pd-alt{font-size:14px}
+.pd.formal .pd-sec h3{font-size:15px;font-weight:700}
+.pd.formal table{font-size:12.5px}
+.pd.formal tfoot .n{font-size:19px}
+.pd.formal .pd-fine{font-size:11px}
+.pd.formal .pd-sig span{font-size:12px}
 </style>
 </head>
 <body>
@@ -410,7 +429,7 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 
 <div data-own class="stick" id="stick" hidden><span id="stickT"></span><button type="button" id="stickB" data-t="stickB">شوف التصميم</button></div>
 
-<script data-own type="application/json" id="store">{"ts":0,"company":{"name":"شركة الطاقة الشمسية","phone":"","cur":"$","notes":"السعر يشمل النصب والتشغيل. العرض صالح لمدة 7 أيام.","logo":"","rate":1500},"calc":{"pr":75,"dod":90,"inv":92,"rt":95,"sim":80,"inst":15,"acc":50,"amp":10000,"genM":12,"tmin":-5,"thot":75},"panels":[{"name":"لوح 585 واط","w":585,"price":80,"voc":52,"vmp":43.6,"def":true},{"name":"لوح 620 واط","w":620,"price":92,"voc":48.4,"vmp":40.6},{"name":"لوح 450 واط","w":450,"price":62,"voc":49.5,"vmp":41.4}],"inverters":[{"name":"انفرتر هايبرد 3.6 كيلو","kw":3.6,"pv":4.6,"price":380,"vmax":500,"mpMin":125,"mpMax":425,"mppt":1,"imax":18},{"name":"انفرتر هايبرد 6 كيلو","kw":6,"pv":8,"price":650,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":18},{"name":"انفرتر هايبرد 8 كيلو","kw":8,"pv":10.4,"price":980,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":30},{"name":"انفرتر هايبرد 10 كيلو","kw":10,"pv":13,"price":1250,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30},{"name":"انفرتر هايبرد 12 كيلو","kw":12,"pv":15.6,"price":1550,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30}],"batteries":[{"name":"بطارية ليثيوم 5 كيلو (48V 100Ah)","kwh":5.12,"price":750},{"name":"بطارية ليثيوم 10 كيلو (48V 200Ah)","kwh":10.24,"price":1400},{"name":"بطارية ليثيوم 16 كيلو","kwh":16,"price":2100}]}</script>
+<script data-own type="application/json" id="store">{"ts":0,"company":{"name":"شركة الطاقة الشمسية","phone":"","cur":"$","notes":"السعر يشمل النصب والتشغيل. العرض صالح لمدة 7 أيام.","logo":"","rate":1500,"pstyle":"formal"},"calc":{"pr":75,"dod":90,"inv":92,"rt":95,"sim":80,"inst":15,"acc":50,"amp":10000,"genM":12,"tmin":-5,"thot":75},"panels":[{"name":"لوح 585 واط","w":585,"price":80,"voc":52,"vmp":43.6,"def":true},{"name":"لوح 620 واط","w":620,"price":92,"voc":48.4,"vmp":40.6},{"name":"لوح 450 واط","w":450,"price":62,"voc":49.5,"vmp":41.4}],"inverters":[{"name":"انفرتر هايبرد 3.6 كيلو","kw":3.6,"pv":4.6,"price":380,"vmax":500,"mpMin":125,"mpMax":425,"mppt":1,"imax":18},{"name":"انفرتر هايبرد 6 كيلو","kw":6,"pv":8,"price":650,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":18},{"name":"انفرتر هايبرد 8 كيلو","kw":8,"pv":10.4,"price":980,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":30},{"name":"انفرتر هايبرد 10 كيلو","kw":10,"pv":13,"price":1250,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30},{"name":"انفرتر هايبرد 12 كيلو","kw":12,"pv":15.6,"price":1550,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30}],"batteries":[{"name":"بطارية ليثيوم 5 كيلو (48V 100Ah)","kwh":5.12,"price":750},{"name":"بطارية ليثيوم 10 كيلو (48V 200Ah)","kwh":10.24,"price":1400},{"name":"بطارية ليثيوم 16 كيلو","kwh":16,"price":2100}]}</script>
 <script data-own>
 {
 const $=s=>document.querySelector(s);
@@ -545,6 +564,8 @@ const T={
   fVoc:['Voc فولت','Voc (V)'],fVmp:['Vmp فولت','Vmp (V)'],fVmax:['أعلى فولت DC','Max DC V'],fMpMin:['MPPT من','MPPT min V'],fMpMax:['MPPT إلى','MPPT max V'],fMppt:['عدد MPPT','MPPTs'],fImax:['أمبير لكل MPPT','A per MPPT'],
   // settings groups
   gCo:['الشركة','Company'],gCur:['العملة','Currency'],gCalc:['الحساب','Calculation'],gGen:['المولدة','Generator'],gStr:['السترينكات','Strings'],
+  sPStyle:['خط عرض السعر المطبوع','Printed quote font'],psFormal:['رسمي: خط النسخ (Noto Naskh)','Formal: Naskh (Noto Naskh)'],psModern:['عصري: نفس خط الشاشة','Modern: same as the screen'],
+  hPStyle:['الرسمي يناسب الكتب للدوائر الحكومية والشركات. الشاشة تبقى بخطها.','Formal suits letters to government offices and companies. The screen keeps its own font.'],
   sLogo:['شعار الشركة','Company logo'],hLogo:['يطلع بأعلى عرض السعر المطبوع.','Appears at the top of the printed quote.'],
   logoPick:['اختيار صورة','Choose image'],logoChange:['تغيير','Change'],logoDel:['حذف','Remove'],logoBad:['ما كدرنا نقرا الصورة.','Could not read the image.'],
   sRate:['سعر الصرف (دينار لكل دولار)','Exchange rate (IQD per $)'],hRate:['السعر يطلع بالعملتين. اكتب 0 حتى تخفي العملة الثانية.','Prices show in both currencies. Enter 0 to hide the second one.'],
@@ -860,7 +881,7 @@ function renderParts(){
 }
 // settings, grouped: [group title, [path, label, type, hint]]; n = number, z = number that can go below zero
 const SG=[
-  ['gCo',[['company.name','sCo','t'],['company.phone','sPhone','t'],['company.logo','sLogo','logo','hLogo'],['company.notes','sNotes','area','hNotes']]],
+  ['gCo',[['company.name','sCo','t'],['company.phone','sPhone','t'],['company.logo','sLogo','logo','hLogo'],['company.pstyle','sPStyle','ps','hPStyle'],['company.notes','sNotes','area','hNotes']]],
   ['gCur',[['company.cur','sCur','cur'],['company.rate','sRate','n','hRate']]],
   ['gCalc',[['calc.inst','sInst','n','hCur'],['calc.acc','sAcc','n','hCur'],['calc.pr','sPr','n','hPr'],['calc.dod','sDod','n','hDod'],['calc.inv','sInv','n'],['calc.rt','sRt','n'],['calc.sim','sSim','n','hSim']]],
   ['gGen',[['calc.amp','sAmp','n','hAmp'],['calc.genM','sGenM','n','hGenM']]],
@@ -870,7 +891,8 @@ function setField([p,l,ty,hint]){
   const v=getP(p),id='s-'+p.replace('.','-'),sv=ty==='n'||ty==='z'?v:tn(v),H=hint?`<p class="note">${esc(t(hint))}</p>`:'';
   if(ty==='logo'){const ok=/^data:image\//.test(v||'');
     return`<div><div class="f"><span>${esc(t(l))}</span><div class="logo-row">${ok?`<img class="logo-pv" src="${esc(v)}" alt="${esc(t(l))}">`:''}<button class="btn ghost" type="button" id="logoB">${esc(t(ok?'logoChange':'logoPick'))}</button>${ok?`<button class="btn ghost" type="button" id="logoX">${esc(t('logoDel'))}</button>`:''}<input type="file" id="logoF" accept="image/*" hidden></div></div>${H}<p class="note warn" id="logoMsg" hidden></p></div>`}
-  const ctl=ty==='cur'?`<select id="${id}" data-p="${p}"><option value="$"${v==='$'?' selected':''}>${esc(t('usd'))}</option><option value="د.ع"${v==='د.ع'?' selected':''}>${esc(t('iqd'))}</option></select>`:ty==='area'?`<textarea id="${id}" data-p="${p}" rows="3">${esc(sv)}</textarea>`:`<input id="${id}" data-p="${p}"${ty==='n'?' type="number" inputmode="decimal" min="0" step="any" data-num':ty==='z'?' type="number" inputmode="decimal" step="any" data-num':''} value="${esc(sv)}">`;
+  const opts=ty==='cur'?[['$','usd'],['د.ع','iqd']]:ty==='ps'?[['formal','psFormal'],['modern','psModern']]:null;
+  const ctl=opts?`<select id="${id}" data-p="${p}">${opts.map(([o,k])=>`<option value="${esc(o)}"${v===o?' selected':''}>${esc(t(k))}</option>`).join('')}</select>`:ty==='area'?`<textarea id="${id}" data-p="${p}" rows="3">${esc(sv)}</textarea>`:`<input id="${id}" data-p="${p}"${ty==='n'?' type="number" inputmode="decimal" min="0" step="any" data-num':ty==='z'?' type="number" inputmode="decimal" step="any" data-num':''} value="${esc(sv)}">`;
   return`<div><label class="f"><span>${esc(t(l))}</span>${ctl}</label>${H}</div>`;
 }
 function renderSet(){
@@ -936,9 +958,13 @@ function buildPrint(){
   if(loads.length)h+=`<section class="pd-sec"><h3>${esc(t('loadsH'))}</h3><ul class="pd-loads">${loads.map(l=>`<li><span>${esc(tn(l.n))}</span><small>${esc(t('pdLoad',+l.q,+l.w,+l.d||0,+l.nh||0))}</small></li>`).join('')}</ul></section>`;
   if(co.notes)h+=`<section class="pd-sec"><h3>${esc(t('notesH'))}</h3><p>${esc(tn(co.notes))}</p></section>`;
   h+=`<p class="pd-fine">${esc(t('disclaimer'))}</p><div class="pd-sig"><span>${esc(t('sigCo'))}</span><span>${esc(t('sigCust'))}</span></div>`;
+  el.className='pd'+(formalPrint()?' formal':'');
   el.innerHTML=h;
 }
 addEventListener('beforeprint',buildPrint);
+const formalPrint=()=>DATA.company.pstyle!=='modern';
+// the naskh font is only used on paper, so the browser would fetch it late: load it before printing
+const loadPrintFonts=()=>formalPrint()&&document.fonts?Promise.race([Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 16px "Noto Naskh Arabic"`,'عرض سعر $0'))),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}):Promise.resolve();
 
 /* ---------- backup ---------- */
 const bkMsg=k=>{$('#bkMsg').textContent=k?t(k):''};
@@ -993,6 +1019,7 @@ $('#langB').addEventListener('click',()=>{LANG=EN()?'ar':'en';LS.set('solar-lang
 
 function init(){
   renderAll();show(draft.view||'design');
+  setTimeout(loadPrintFonts,1500); // ready for Ctrl+P too
 }
 
 const onCust=e=>{const el=e.target,c=draft.cust;
@@ -1032,7 +1059,7 @@ $('#bkDown').addEventListener('click',downloadBackup);
 $('#bkUp').addEventListener('click',()=>$('#bkFile').click());
 $('#bkFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)});
 $('#saveQ').addEventListener('click',()=>{const r=saveQuote();if(r){renderResult();$('#copyMsg').textContent=t('qSaved',r.no)}});
-$('#printB').addEventListener('click',()=>{const r=saveQuote();if(r){renderResult();$('#copyMsg').textContent=t('qSaved',r.no)}buildPrint();window.print()});
+$('#printB').addEventListener('click',async()=>{const r=saveQuote();if(r){renderResult();$('#copyMsg').textContent=t('qSaved',r.no)}buildPrint();await loadPrintFonts();window.print()});
 // sending on WhatsApp keeps a copy in the log; the link is rebuilt with the quote number before it opens
 $('#wa').addEventListener('click',()=>{if(saveQuote())renderResult()});
 $('#qSearch').addEventListener('input',renderQuotes);
