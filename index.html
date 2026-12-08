@@ -245,6 +245,7 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 .logo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .logo-pv{height:52px;max-width:180px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px}
 .bk{margin-top:16px}
+.ver{margin:18px 4px 0;font-size:12.5px;color:var(--mut)}
 .bk .note:first-of-type{margin-top:0}
 
 /* quote log */
@@ -410,6 +411,7 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 <section class="panel bk"><h3 data-t="bkH">نسخة احتياطية</h3><p class="note vlead" data-t="bkNote"></p>
 <div class="acts"><button class="btn ghost" id="bkDown" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span data-t="bkDown">تنزيل نسخة احتياطية</span></button><button class="btn ghost" id="bkUp" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5v-11M7.5 9 12 4.5 16.5 9M5 19.5h14"/></svg><span data-t="bkUp">استرجاع من ملف</span></button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
 <p class="note" id="bkMsg" aria-live="polite"></p></section>
+<p class="ver num" id="verL"></p>
 </div></main>
 
 <main data-own id="v-quotes" class="band" hidden><div class="wrap">
@@ -568,7 +570,7 @@ const T={
   sTmin:['أبرد حرارة بالشتاء (°م)','Coldest winter temperature (°C)'],hTmin:['تحدد أعلى عدد ألواح بالسترينك. بالشمال ممكن توصل −10.','Sets the most panels per string. In the north it can reach −10.'],
   sThot:['حرارة اللوح بعز الصيف (°م)','Panel temperature in peak summer (°C)'],hThot:['اللوح أحر من الجو بحدود 25 درجة.','Panels run about 25 °C hotter than the air.'],
   // backup
-  bkH:['نسخة احتياطية','Backup'],
+  bkH:['نسخة احتياطية','Backup'],ver:[v=>`الإصدار ${v}`,v=>`Version ${v}`],
   bkNote:['الأسعار والإعدادات وسجل العروض محفوظة بهذا المتصفح بس. نزّل نسخة على ملف، وترجعها من نفس الملف على أي حاسبة.','Prices, settings and the quote log live only in this browser. Download a copy to a file and restore it from that file on any computer.'],
   bkDown:['تنزيل نسخة احتياطية','Download backup'],bkUp:['استرجاع من ملف','Restore from file'],
   bkDone:['نزل الملف.','File downloaded.'],bkBad:['هذا مو ملف نسخة احتياطية من الحاسبة.','This is not a backup file from the calculator.'],
@@ -595,6 +597,8 @@ const govN=g=>EN()?g[5]:g[0];
 const seasN=v=>{const s=SEAS.find(x=>x[0]===String(v))||SEAS[0];return EN()?s[2]:s[1]};
 const tierN=x=>EN()?x.en:x.k;
 
+// raise with every release and add a line to CHANGELOG.md; the offline build reads it from here
+const VERSION='1.3.0';
 const DEF=JSON.parse($('#store').textContent);
 // data saved by an older version lacks the newer fields: take them from the defaults (parts matched by name)
 const fill=D=>{
@@ -968,7 +972,7 @@ const loadPrintFonts=()=>formalPrint()&&document.fonts?Promise.race([Promise.all
 const bkMsg=k=>{$('#bkMsg').textContent=k?t(k):''};
 function downloadBackup(){
   const d=new Date(),pad=x=>String(x).padStart(2,'0');
-  const body=JSON.stringify({app:'solar-designer',v:1,savedAt:d.toISOString(),data:DATA,quotes:QUOTES,seq:+LS.get('solar-qseq')||0},null,1);
+  const body=JSON.stringify({app:'solar-designer',v:1,ver:VERSION,savedAt:d.toISOString(),data:DATA,quotes:QUOTES,seq:+LS.get('solar-qseq')||0},null,1);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));
   a.download=`solar-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);bkMsg('bkDone');
@@ -1010,6 +1014,7 @@ function applyLang(){
   $('#cAmps').placeholder=t('ampsPh');$('#qSearch').placeholder=t('qSearchL');
   $('#addPre').innerHTML=`<option value="">${esc(t('addPreOpt'))}</option>`+PRE.map((p,i)=>`<option value="${i}">${esc(EN()?p[6]:p[0])} (${p[1]} ${esc(t('W'))})</option>`).join('');
   $('#coName').textContent=tn(DATA.company.name);
+  $('#verL').textContent=t('ver',VERSION);
   msg('');bkMsg('');$('#copyMsg').textContent='';themeBtn();
 }
 const renderAll=()=>{applyLang();renderCust();renderLoads();renderParts();renderSet();renderResult();if(draft.view==='quotes')renderQuotes()};
