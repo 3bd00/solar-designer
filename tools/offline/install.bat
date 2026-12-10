@@ -38,6 +38,7 @@ if exist "%DEST%\solar-designer-offline.zip" del /q "%DEST%\solar-designer-offli
 
 copy /y "%SRC%solar-designer.html" "%DEST%\solar-designer.html" >nul || goto failed
 copy /y "%SRC%README.txt" "%DEST%\README.txt" >nul || goto failed
+copy /y "%SRC%THIRD-PARTY-NOTICES.txt" "%DEST%\THIRD-PARTY-NOTICES.txt" >nul || goto failed
 echo   Done: version %VER% is in %DEST%
 echo   Saved prices, settings and quotes stay; they are kept in the browser.
 

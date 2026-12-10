@@ -4,7 +4,8 @@
     python3 tools/build_offline.py
 
 Writes dist/solar-designer-v<version>.zip holding one HTML file with the fonts
-embedded (no internet needed), README.txt and install.bat. The version comes
+and the Excel library embedded (no internet needed), README.txt, install.bat and
+THIRD-PARTY-NOTICES.txt. The version comes
 from `const VERSION` in index.html and must have a section in CHANGELOG.md.
 """
 import base64, pathlib, re, urllib.request, zipfile
@@ -49,6 +50,13 @@ html = html.replace(link.group(0), '<style data-own>\n/* ' + ', '.join(sorted(fa
                     ' (SIL Open Font License), embedded so the page works offline */\n' + '\n'.join(faces) + '\n</style>\n')
 assert 'https://fonts.' not in html
 
+# the Excel library: the page loads vendor/<file> on first use, unless XLSX is already defined, as it is here
+lib = re.search(r"sc\.src='(vendor/xlsx-[\d.]+\.mini\.min\.js)'", html).group(1)
+js = (ROOT / lib).read_text(encoding='utf-8')
+assert '</script' not in js.lower() and js.startswith('/*! xlsx.js'), lib
+html = html.replace('</head>', f'<script data-own>\n/* SheetJS Community Edition, Apache License 2.0: see THIRD-PARTY-NOTICES.txt */\n{js}\n</script>\n</head>', 1)
+print(f'  {lib.split("/")[-1]:30} {len(js) // 1024} KB')
+
 name = f'solar-designer-v{ver}'
 readme = (TPL / 'README.txt').read_text(encoding='utf-8').replace('{VERSION}', ver).replace('{NOTES}', notes.group(1).strip())
 install = (TPL / 'install.bat').read_text(encoding='ascii').replace('{VERSION}', ver)
@@ -58,4 +66,5 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr(f'{name}/solar-designer.html', html)
     z.writestr(f'{name}/README.txt', '\ufeff' + readme.replace('\r\n', '\n').replace('\n', '\r\n'))
     z.writestr(f'{name}/install.bat', install.replace('\r\n', '\n').replace('\n', '\r\n'))
+    z.writestr(f'{name}/THIRD-PARTY-NOTICES.txt', '\ufeff' + (ROOT / 'vendor' / 'THIRD-PARTY-NOTICES.txt').read_text(encoding='utf-8').replace('\r\n', '\n').replace('\n', '\r\n'))
 print(f'wrote {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KB), version {ver}')
