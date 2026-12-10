@@ -250,6 +250,20 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 .chain i{width:9px;height:14px;border-radius:2px;background:var(--cell);border:1px solid var(--cell-line)}
 .chain em{font:600 12.5px var(--fd);font-style:normal;color:var(--mut);margin-inline-start:6px}
 .share .btn{flex:none}
+.xtra{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+.xhead,.xr{display:grid;grid-template-columns:minmax(0,1fr) 76px 140px 44px;gap:8px;align-items:center}
+.xhead{font-size:12.5px;color:var(--mut);padding:4px 2px 2px}
+.xr{padding:5px 0}
+.cin{position:relative;display:flex;align-items:center}
+.cin input:not([type=checkbox]){padding-right:48px}
+.cin span{position:absolute;right:12px;font-size:12.5px;color:var(--mut);pointer-events:none}
+[dir=rtl] .cin input:not([type=checkbox]){padding-right:12px;padding-left:48px}
+[dir=rtl] .cin span{right:auto;left:12px}
+.xd{display:grid;grid-template-columns:minmax(0,190px) minmax(0,160px);gap:8px;margin-top:12px}
+tfoot tr.mini td{font-weight:500;padding-top:8px;color:var(--mut)}
+tfoot tr.mini .n{font:500 15px var(--fb,inherit);letter-spacing:0;color:var(--ink)}
+tfoot tr.mini+tr:not(.mini) td{padding-top:10px}
+@media(max-width:600px){.xhead{display:none}.xr{grid-template-columns:84px minmax(0,1fr) 44px;border-top:1px solid var(--line);padding:10px 0}.xr .xn{grid-column:1/-1}.xd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 /* parts & settings */
 .vh{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em}
@@ -328,6 +342,8 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 .pd th{color:#5a5f6b;font-size:10px}
 .pd tfoot td{padding-top:8px}
 .pd tfoot .n{font-size:17px}
+.pd tfoot tr.mini td{padding-top:3px}.pd tfoot tr.mini .n{font-size:11.5px}.pd tfoot tr.mini+tr td{padding-top:5px}
+.pd-war{margin-top:6px!important}
 .pd p{margin:0}
 .pd-fine{margin-top:10px!important;color:#5a5f6b;font-size:10px}
 .pd-sig{display:flex;justify-content:space-between;gap:40px;margin-top:30px;break-inside:avoid}
@@ -383,6 +399,11 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 </figure>
 <section class="panel"><h3 data-t="seasH">الإنتاج اليومي حسب الموسم</h3><div id="seas"></div><p class="note" id="seasNote"></p></section>
 <section class="panel"><h3 data-t="quoteH">عرض السعر</h3><div class="scroll"><table id="bom"></table></div>
+<p class="note" id="warNote" hidden></p>
+<details class="xtra" id="xtra"><summary data-t="xH">بنود إضافية وخصم</summary><div id="xRows"></div>
+<div class="acts"><button class="btn ghost" id="xAdd" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="xAdd">بند</span></button></div>
+<div class="xd"><label class="f"><span data-t="disc">الخصم</span><div class="cin"><input id="xDisc" type="number" inputmode="decimal" min="0" step="any"><span id="xDiscU"></span></div></label><label class="f"><span data-t="discK">نوع الخصم</span><select id="xDiscK"><option value="amt" data-t="discAmt">مبلغ</option><option value="pct" data-t="discPct">نسبة %</option></select></label></div>
+<p class="note" data-t="xNote"></p></details>
 <div class="share"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z"/></svg><span data-t="wa">إرسال بالواتساب</span></a><button class="btn ghost" id="copy" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><span data-t="copy">نسخ العرض</span></button><button class="btn ghost" id="printB" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 17.5H4.5v-7a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5v7H17M7 14h10v6.5H7z"/></svg><span data-t="printB">طباعة / PDF</span></button><button class="btn ghost" id="saveQ" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span data-t="saveQ">حفظ بالسجل</span></button><span id="copyMsg" class="note" style="margin:0" aria-live="polite"></span></div>
 <details><summary data-t="qTextSum">نص العرض</summary><label class="f"><span data-t="qTextHint">تكدر تنسخه يدوياً من هنا</span><textarea id="qText" readonly rows="11"></textarea></label></details>
 </section>
@@ -448,7 +469,7 @@ textarea{font-size:15px;line-height:1.55;resize:vertical}
 
 <div data-own class="stick" id="stick" hidden><span id="stickT"></span><button type="button" id="stickB" data-t="stickB">شوف التصميم</button></div>
 
-<script data-own type="application/json" id="store">{"ts":0,"company":{"name":"شركة الطاقة الشمسية","phone":"","cur":"$","notes":"السعر يشمل النصب والتشغيل. العرض صالح لمدة 7 أيام.","logo":"","rate":1500,"qcur":"$","pstyle":"formal"},"calc":{"pr":75,"dod":90,"inv":92,"rt":95,"sim":80,"inst":15,"acc":50,"amp":10000,"genM":12,"tmin":-5,"thot":75},"panels":[{"name":"لوح 585 واط","w":585,"price":80,"voc":52,"vmp":43.6,"def":true},{"name":"لوح 620 واط","w":620,"price":92,"voc":48.4,"vmp":40.6},{"name":"لوح 450 واط","w":450,"price":62,"voc":49.5,"vmp":41.4}],"inverters":[{"name":"انفرتر هايبرد 3.6 كيلو","kw":3.6,"pv":4.6,"price":380,"vmax":500,"mpMin":125,"mpMax":425,"mppt":1,"imax":18},{"name":"انفرتر هايبرد 6 كيلو","kw":6,"pv":8,"price":650,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":18},{"name":"انفرتر هايبرد 8 كيلو","kw":8,"pv":10.4,"price":980,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":30},{"name":"انفرتر هايبرد 10 كيلو","kw":10,"pv":13,"price":1250,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30},{"name":"انفرتر هايبرد 12 كيلو","kw":12,"pv":15.6,"price":1550,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30}],"batteries":[{"name":"بطارية ليثيوم 5 كيلو (48V 100Ah)","kwh":5.12,"price":750},{"name":"بطارية ليثيوم 10 كيلو (48V 200Ah)","kwh":10.24,"price":1400},{"name":"بطارية ليثيوم 16 كيلو","kwh":16,"price":2100}]}</script>
+<script data-own type="application/json" id="store">{"ts":0,"company":{"name":"شركة الطاقة الشمسية","phone":"","cur":"$","notes":"السعر يشمل النصب والتشغيل. العرض صالح لمدة 7 أيام.","logo":"","rate":1500,"qcur":"$","pstyle":"formal","winst":1},"calc":{"pr":75,"dod":90,"inv":92,"rt":95,"sim":80,"inst":15,"acc":50,"amp":10000,"genM":12,"tmin":-5,"thot":75},"panels":[{"name":"لوح 585 واط","w":585,"price":80,"voc":52,"vmp":43.6,"def":true,"war":12},{"name":"لوح 620 واط","w":620,"price":92,"voc":48.4,"vmp":40.6,"war":12},{"name":"لوح 450 واط","w":450,"price":62,"voc":49.5,"vmp":41.4,"war":12}],"inverters":[{"name":"انفرتر هايبرد 3.6 كيلو","kw":3.6,"pv":4.6,"price":380,"vmax":500,"mpMin":125,"mpMax":425,"mppt":1,"imax":18,"war":5},{"name":"انفرتر هايبرد 6 كيلو","kw":6,"pv":8,"price":650,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":18,"war":5},{"name":"انفرتر هايبرد 8 كيلو","kw":8,"pv":10.4,"price":980,"vmax":500,"mpMin":150,"mpMax":425,"mppt":2,"imax":30,"war":5},{"name":"انفرتر هايبرد 10 كيلو","kw":10,"pv":13,"price":1250,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30,"war":5},{"name":"انفرتر هايبرد 12 كيلو","kw":12,"pv":15.6,"price":1550,"vmax":800,"mpMin":200,"mpMax":650,"mppt":2,"imax":30,"war":5}],"batteries":[{"name":"بطارية ليثيوم 5 كيلو (48V 100Ah)","kwh":5.12,"price":750,"war":10},{"name":"بطارية ليثيوم 10 كيلو (48V 200Ah)","kwh":10.24,"price":1400,"war":10},{"name":"بطارية ليثيوم 16 كيلو","kwh":16,"price":2100,"war":10}]}</script>
 <script data-own>
 {
 const $=s=>document.querySelector(s);
@@ -469,6 +490,12 @@ const T={
   resAria:['التصميم المقترح','Proposed design'],optsAria:['الخيارات','Options'],sysAria:['رسم المنظومة المقترحة','Diagram of the proposed system'],inpAria:['المعطيات','Inputs'],
   seasH:['الإنتاج اليومي حسب الموسم','Daily production by season'],
   quoteH:['عرض السعر','Quote'],
+  xH:['بنود إضافية وخصم','Extra items and discount'],xAdd:['بند','Item'],xPh:['مثلاً: نقل، تأريض، ATS','e.g. transport, earthing, ATS'],xItem:['بند إضافي','Extra item'],
+  xNote:['البنود والخصم تخص هذا العرض بس، وتنحفظ ويّاه بالسجل. اكتبها بعملة العرض.','Extra items and the discount belong to this quote only and are saved with it. Enter them in the quote currency.'],
+  disc:['الخصم','Discount'],discK:['نوع الخصم','Discount type'],discAmt:['مبلغ','Amount'],discPct:['نسبة %','Percent'],subL:['المجموع قبل الخصم','Subtotal'],
+  discL:[p=>p?`الخصم ${p}%`:'الخصم',p=>p?`Discount ${p}%`:'Discount'],
+  warH:['الكفالة','Warranty'],warInst:['النصب والتشغيل','Installation'],fWar:['كفالة (سنة)','Warranty (yrs)'],gWar:['الكفالة','Warranty'],
+  sWInst:['كفالة النصب والتشغيل (سنة)','Installation warranty (years)'],hWInst:['تطلع بالعرض ويّا كفالة القطع (تنكتب بصفحة القطع). 0 إذا ما تريدها.','Shown on the quote with the parts\' warranties (set on the Parts page). 0 leaves it out.'],
   wa:['إرسال بالواتساب','Send on WhatsApp'],copy:['نسخ العرض','Copy quote'],
   qTextSum:['نص العرض','Quote text'],qTextHint:['تكدر تنسخه يدوياً من هنا','You can copy it by hand from here'],
   disclaimer:['الحساب للتصميم المبدئي وعرض السعر. الفني بالكشف يأكد السطح والظل وأقطار الوايرات وتقسيم السترينكات حسب فولتية الانفرتر. ساعات الشمس لكل محافظة من profilesolar.com (بيانات NASA POWER).','This is a preliminary design and quote. On the site visit, the technician confirms the roof, shading, cable sizes and string layout for the inverter voltage. Sun hours per governorate from profilesolar.com (NASA POWER data).'],
@@ -622,7 +649,7 @@ const seasN=v=>{const s=SEAS.find(x=>x[0]===String(v))||SEAS[0];return EN()?s[2]
 const tierN=x=>EN()?x.en:x.k;
 
 // raise with every release and add a line to CHANGELOG.md; the offline build reads it from here
-const VERSION='1.4.0';
+const VERSION='1.5.0';
 const DEF=JSON.parse($('#store').textContent);
 // data saved by an older version lacks the newer fields: take them from the defaults (parts matched by name)
 const fill=D=>{
@@ -652,6 +679,10 @@ const moneyH=(v,cur)=>`<bdi class="num">${esc(money(v,cur))}</bdi>`;
 const fmtD=ts=>{const d=new Date(ts);return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`};
 const invL=o=>o.iv?(o.iv.c>1?o.iv.c+' × ':'')+o.iv.v.kw+' '+t('kWS'):t('noInv');
 const batL=o=>o.bk?t('batL',f1(o.bk)):t('noBat');
+const yrs=n=>EN()?(n===1?'1 year':`${n} years`):(n===1?'سنة واحدة':n===2?'سنتين':n<=10?`${n} سنين`:`${n} سنة`);
+// warranty years of the parts in this option, and of the installation
+const warList=o=>[[t('lgPanels'),o.p&&o.p.war],[t('lgInv'),o.iv&&o.iv.v.war],[t('lgBat'),o.bt&&o.bt.b.war],[t('warInst'),DATA.company.winst]].filter(x=>+x[1]>0).map(x=>`${x[0]} ${yrs(+x[1])}`);
+const curS=c=>c==='د.ع'?tn('د.ع'):'$';
 const specs=o=>t('specs',o.n,o.p.w,f1(o.kwp),invL(o),batL(o),Math.round(o.cover*100));
 const saveDraftSoon=()=>{clearTimeout(tm);tm=setTimeout(()=>LS.set('solar-draft',draft),400)};
 addEventListener('pagehide',()=>{if(draft){clearTimeout(tm);LS.set('solar-draft',draft)}});
@@ -674,13 +705,19 @@ function compute(){
   const pickBat=need=>{if(need<=0)return null;let best=null;for(const b of DATA.batteries){if(!(+b.kwh>0))continue;const c=Math.ceil(need/b.kwh-1e-9),cost=c*(+b.price||0);if(!best||cost<best.cost||(cost===best.cost&&c<best.c))best={b,c,cost}}return best};
   const ps=[g[1],g[4],g[2],g[3]],k=fx(PCUR(),QCUR()),toD=QCUR()==='د.ع';
   const cv=v=>{v=+v||0;return k===1?v:toD?Math.round(v*k/250)*250:Math.round(v*k)};
+  // extra items and the discount are typed in the quote currency of the moment; each keeps the currency it was typed in
+  const qc=QCUR(),cq=(v,from)=>{v=+v||0;const kk=fx(from||qc,qc);return kk==null||kk===1?v:toD?Math.round(v*kk/250)*250:Math.round(v*kk)};
+  const XI=(draft.extra||[]).filter(x=>(String(x.n||'').trim()||+x.p>0)&&(+x.q||0)>0).map(x=>[String(x.n||'').trim()||t('xItem'),+x.q,cq(x.p,x.cur)]);
+  const D=draft.disc||{},dv=Math.max(0,+D.v||0),pct=D.k==='pct'?Math.min(100,dv):0;
+  const discOf=sub=>dv<=0?0:Math.min(sub,pct?(toD?Math.round(sub*pct/100/250)*250:Math.round(sub*pct/100)):cq(dv,D.cur));
   const opts=(p&&+p.w>0)?TIERS.map(tr=>{
     const n=Math.max(1,Math.ceil(pvReq*tr.pv*1000/p.w-1e-9)),kwp=n*p.w/1000,iv=pickInv(invReq*tr.inv,kwp),bt=pickBat(batReq*tr.bat),bk=bt?bt.c*bt.b.kwh:0;
     const items=[[p.name,n,cv(p.price)]];
     if(iv)items.push([iv.v.name,iv.c,cv(iv.v.price)]);
     if(bt)items.push([bt.b.name,bt.c,cv(bt.b.price)]);
-    items.push(['هيكل ونصب (لكل لوح)',n,cv(C.inst)],['وايرات وقواطع وحمايات',1,cv(Math.round(kwp*(+C.acc||0)))]);
-    return{t:tr,n,p,kwp,iv,bt,bk,items,total:items.reduce((a,i)=>a+i[1]*i[2],0),cover:enB>0?Math.min(1,bk*C.dod/100*C.inv/100/(enB/1000)):1,prod:ps.map(x=>kwp*x*C.pr/100)};
+    items.push(['هيكل ونصب (لكل لوح)',n,cv(C.inst)],['وايرات وقواطع وحمايات',1,cv(Math.round(kwp*(+C.acc||0)))],...XI);
+    const sub=items.reduce((a,i)=>a+i[1]*i[2],0),disc=discOf(sub);
+    return{t:tr,n,p,kwp,iv,bt,bk,items,sub,disc,dpct:pct,total:sub-disc,cover:enB>0?Math.min(1,bk*C.dod/100*C.inv/100/(enB/1000)):1,prod:ps.map(x=>kwp*x*C.pr/100)};
   }):[];
   return{ed,en,enB,gh,run,P,g,si,opts};
 }
@@ -905,6 +942,7 @@ function renderResult(){
   $('#seas').innerHTML=['1','4','2','3'].map((v,i)=>`<div class="srow${i===di?' on':''}"><span>${esc(seasN(v))}</span><div class="sbar"><i style="width:${(o.prod[i]/mxv*100).toFixed(1)}%"></i><b style="inset-inline-start:${(need/mxv*100).toFixed(1)}%"></b></div><span class="num">${f1(o.prod[i])}</span></div>`).join('');
   $('#seasNote').textContent=t('seasNote',f1(need))+(o.prod[3]<need?t('winterNote'):'');
   $('#bom').innerHTML=bomHTML(o);
+  const wl=warList(o),wn=$('#warNote');wn.hidden=!wl.length;wn.textContent=wl.length?`${t('warH')}: ${wl.join(' · ')}`:'';
   // generator comparison
   const g=genCalc(o);
   if(!g){$('#gen').innerHTML='';$('#genNote').textContent=t('genNeedAmps')}
@@ -924,7 +962,7 @@ function renderResult(){
 const curQuote=()=>draft.qid?QUOTES.find(x=>x.id===draft.qid)||null:null;
 const kpiList=()=>[[t('dayNeed'),f1(CUR.ed/1000),t('kWh')],CUR.gh?[t('nightBat'),f1(CUR.enB/1000),t('kWh')]:[t('nightNeed'),f1(CUR.en/1000),t('kWh')],[t('peak'),f1(CUR.run/1000),t('kW')],[t('sunH'),f1(CUR.P),t('hDay')]];
 function bomHTML(o){
-  return `<thead><tr><th>${esc(t('item'))}</th><th class="n">${esc(t('qty'))}</th><th class="n">${esc(t('price'))}</th><th class="n">${esc(t('sub'))}</th></tr></thead><tbody>${o.items.map(r=>`<tr><td>${esc(tn(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${esc(money(r[2]))}</td><td class="n">${esc(money(r[1]*r[2]))}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3">${esc(t('total'))}</td><td class="n">${esc(money(o.total))}</td></tr></tfoot>`;
+  return `<thead><tr><th>${esc(t('item'))}</th><th class="n">${esc(t('qty'))}</th><th class="n">${esc(t('price'))}</th><th class="n">${esc(t('sub'))}</th></tr></thead><tbody>${o.items.map(r=>`<tr><td>${esc(tn(r[0]))}</td><td class="n">${r[1]}</td><td class="n">${esc(money(r[2]))}</td><td class="n">${esc(money(r[1]*r[2]))}</td></tr>`).join('')}</tbody><tfoot>${o.disc>0?`<tr class="mini"><td colspan="3">${esc(t('subL'))}</td><td class="n">${esc(money(o.sub))}</td></tr><tr class="mini"><td colspan="3">${esc(t('discL',o.dpct))}</td><td class="n"><bdi>−${esc(money(o.disc))}</bdi></td></tr>`:''}<tr><td colspan="3">${esc(t('total'))}</td><td class="n">${esc(money(o.total))}</td></tr></tfoot>`;
 }
 function strHTML(o){
   const r=strings(o);
@@ -945,7 +983,9 @@ function quoteText(o){
   if(rec)L.push(t('qNo',rec.no));
   if(co.phone)L.push(`${t('phoneL')}: ${co.phone}`);
   L.push(`${t('custL')}: ${tn(c.name)||'-'} - ${govN(CUR.g)}`,`${t('optL')}: ${tierN(o.t)}`,specs(o),'',...o.items.map(r=>`• ${r[1]} × ${tn(r[0])} = ${money(r[1]*r[2])}`),'');
+  if(o.disc>0)L.push(`${t('subL')}: ${money(o.sub)}`,`${t('discL',o.dpct)}: −${money(o.disc)}`);
   L.push(`${t('total')}: ${money(o.total)}`);
+  const w=warList(o);if(w.length)L.push(`${t('warH')}: ${w.join(' · ')}`);
   const g=genCalc(o);
   if(g&&g.yr!=null){L.push('',`${t('genYr')}: ${money(g.yr)}`);if(g.yrs!=null)L.push(`${t('genBack')} ${t('years',f1(g.yrs))}`)}
   if(co.notes)L.push('',tn(co.notes));
@@ -958,6 +998,12 @@ function setShare(o){
 const stick=()=>{$('#stick').hidden=draft.view!=='design'||!(CUR&&CUR.opts.length)};
 const changed=()=>{renderResult();saveDraftSoon()};
 
+function renderExtra(){
+  const xs=draft.extra||(draft.extra=[]),d=draft.disc||{};
+  $('#xRows').innerHTML=xs.length?`<div class="xhead" aria-hidden="true"><span>${esc(t('item'))}</span><span>${esc(t('qty'))}</span><span>${esc(t('price'))}</span><span></span></div>`+xs.map((x,i)=>`<div class="xr"><input class="xn" id="x${i}n" data-x="${i}" data-f="n" aria-label="${esc(t('item'))}" placeholder="${esc(t('xPh'))}" value="${esc(x.n||'')}"><input id="x${i}q" type="number" inputmode="decimal" min="0" step="any" data-x="${i}" data-f="q" aria-label="${esc(t('qty'))}" value="${esc(x.q)}"><div class="cin"><input id="x${i}p" type="number" inputmode="decimal" min="0" step="any" data-x="${i}" data-f="p" aria-label="${esc(t('price'))} (${esc(curS(x.cur))})" value="${esc(x.p)}"><span aria-hidden="true">${esc(curS(x.cur))}</span></div><button type="button" class="del" data-xdel="${i}" aria-label="${esc(t('del',x.n||t('xItem')))}">${ICX}</button></div>`).join(''):'';
+  $('#xDisc').value=d.v??'';$('#xDiscK').value=d.k==='pct'?'pct':'amt';$('#xDiscU').textContent=d.k==='pct'?'%':curS(d.cur||QCUR());
+  if(xs.length||+d.v>0)$('#xtra').open=true;
+}
 function renderCust(){
   const c=draft.cust;$('#cName').value=tn(c.name);$('#cPhone').value=c.phone||'';$('#cGov').value=c.gov;$('#cSeason').value=String(c.season);$('#sampleNote').hidden=!draft.sample;
   $('#cGrid').value=String(Math.min(12,Math.max(0,Math.round(+c.grid||0))));$('#cAmps').value=c.amps??'';
@@ -968,7 +1014,7 @@ function renderLoads(){
   $('#lhead').hidden=!draft.loads.length;
   $('#loads').innerHTML=draft.loads.map((l,i)=>{const nm=tn(l.n);return`<div class="ld"><div class="nm"><input id="l${i}n" aria-label="${esc(t('devName'))}" data-i="${i}" data-f="n" value="${esc(nm)}"><label class="mot"><input type="checkbox" id="l${i}m" data-i="${i}" data-f="m"${(+l.s||1)>1?' checked':''}>${esc(t('motor'))}</label><button type="button" class="del" data-del="${i}" aria-label="${esc(t('del',nm))}">${ICX}</button></div>${numI(`l${i}q`,i,'q',`${t('qty')} · ${nm}`,l.q)}${numI(`l${i}w`,i,'w',`${t('watt')} · ${nm}`,l.w)}${numI(`l${i}d`,i,'d',`${t('dayH')} · ${nm}`,l.d)}${numI(`l${i}h`,i,'nh',`${t('nightH')} · ${nm}`,l.nh)}</div>`}).join('')||`<p class="note">${esc(t('noLoadsYet'))}</p>`;
 }
-const PF={panels:[['w','watt'],['price','fPrice'],['voc','fVoc'],['vmp','fVmp']],inverters:[['kw','kW'],['pv','fPV'],['price','fPrice'],['vmax','fVmax'],['mpMin','fMpMin'],['mpMax','fMpMax'],['mppt','fMppt'],['imax','fImax']],batteries:[['kwh','kWh'],['price','fPrice']]};
+const PF={panels:[['w','watt'],['price','fPrice'],['voc','fVoc'],['vmp','fVmp'],['war','fWar']],inverters:[['kw','kW'],['pv','fPV'],['price','fPrice'],['vmax','fVmax'],['mpMin','fMpMin'],['mpMax','fMpMax'],['mppt','fMppt'],['imax','fImax'],['war','fWar']],batteries:[['kwh','kWh'],['price','fPrice'],['war','fWar']]};
 function renderParts(){
   for(const cat of Object.keys(PF)){const fs=PF[cat];
     $('#p-'+cat).innerHTML=DATA[cat].map((r,i)=>{const nm=tn(r.name);return`<div class="pr" style="--c:${fs.length}"><div class="nm"><input id="p-${cat}-${i}-name" aria-label="${esc(t('pName'))}" data-cat="${cat}" data-i="${i}" data-f="name" value="${esc(nm)}">${cat==='panels'?`<label class="mot"><input type="radio" id="p-panels-${i}-def" name="defp" data-cat="panels" data-i="${i}" data-f="def"${r.def?' checked':''}>${esc(t('def'))}</label>`:''}<button type="button" class="del" data-delp="${cat}" data-i="${i}" aria-label="${esc(t('del',nm))}">${ICX}</button></div>${fs.map(([f,l])=>numF(`p-${cat}-${i}-${f}`,i,f,f==='price'?`${t(l)} (${PCUR()==='$'?'$':tn('د.ع')})`:t(l),r[f],cat)).join('')}</div>`}).join('')||`<p class="note">${esc(t('noParts'))}</p>`;
@@ -977,6 +1023,7 @@ function renderParts(){
 // settings, grouped: [group title, [path, label, type, hint]]; n = number, z = number that can go below zero
 const SG=[
   ['gCo',[['company.name','sCo','t'],['company.phone','sPhone','t'],['company.logo','sLogo','logo','hLogo'],['company.pstyle','sPStyle','ps','hPStyle'],['company.notes','sNotes','area','hNotes']]],
+  ['gWar',[['company.winst','sWInst','n','hWInst']]],
   ['gCur',[['company.qcur','sQCur','cur','hQCur'],['company.cur','sCur','cur','hCurP'],['company.rate','sRate','n','hRate']]],
   ['gCalc',[['calc.inst','sInst','n','hCur'],['calc.acc','sAcc','n','hCur'],['calc.pr','sPr','n','hPr'],['calc.dod','sDod','n','hDod'],['calc.inv','sInv','n'],['calc.rt','sRt','n'],['calc.sim','sSim','n','hSim']]],
   ['gGen',[['calc.amp','sAmp','n','hAmp'],['calc.genM','sGenM','n','hGenM']]],
@@ -1022,7 +1069,7 @@ function saveQuote(){
   const o=CUR&&CUR.opts[draft.opt];if(!o)return null;
   let r=curQuote(),isNew=!r;
   if(isNew){r={id:'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),no:nextNo(),created:Date.now()};QUOTES.unshift(r)}
-  Object.assign(r,{ts:Date.now(),cust:JSON.parse(JSON.stringify(draft.cust)),loads:JSON.parse(JSON.stringify(draft.loads)),opt:draft.opt,tier:o.t.k,total:o.total,cur:QCUR(),n:o.n,kwp:o.kwp,bk:o.bk});
+  Object.assign(r,{ts:Date.now(),cust:JSON.parse(JSON.stringify(draft.cust)),loads:JSON.parse(JSON.stringify(draft.loads)),extra:JSON.parse(JSON.stringify(draft.extra||[])),disc:draft.disc?{...draft.disc}:null,opt:draft.opt,tier:o.t.k,total:o.total,cur:QCUR(),n:o.n,kwp:o.kwp,bk:o.bk});
   if(!putQuotes()){if(isNew)QUOTES.shift();$('#copyMsg').textContent=t('qFull');return null}
   draft.qid=r.id;draft.sample=false;$('#sampleNote').hidden=true;saveDraftSoon();
   return r;
@@ -1047,7 +1094,7 @@ function buildPrint(){
   let h=`<header class="pd-h"><div class="pd-co">${logo}<div><h1>${esc(tn(co.name))}</h1>${co.phone?`<p>${esc(t('phoneL'))}: <bdi dir="ltr">${esc(co.phone)}</bdi></p>`:''}</div></div><div class="pd-no"><h2>${esc(t('pdTitle'))}</h2><p>${rec?esc(t('qNo',rec.no))+' · ':''}${esc(fmtD(rec?rec.ts:Date.now()))}</p></div></header>`;
   h+=`<div class="pd-cust">${cell(t('custL'),esc(tn(c.name)||'-'))}${cell(t('cPhone'),c.phone?`<bdi dir="ltr">${esc(c.phone)}</bdi>`:'-')}${cell(t('cGov'),esc(govN(CUR.g)))}${cell(t('cSeason'),esc(seasN(c.season))+(CUR.gh?' · '+esc(t('gridMeta',t('gridH',CUR.gh))):''))}</div>`;
   h+=`<section class="pd-hero"><div><p class="pd-tier">${esc(tierN(o.t))}</p><p class="pd-tot">${moneyH(o.total)}</p><p class="pd-specs">${esc(specs(o))}</p><dl class="pd-kv">${kv}</dl></div><svg class="scene day" viewBox="0 0 640 420" aria-hidden="true">${sceneSVG(o,false,'p')}</svg></section>`;
-  h+=`<section class="pd-sec"><h3>${esc(t('quoteH'))}</h3><table>${bomHTML(o)}</table></section>`;
+  h+=`<section class="pd-sec"><h3>${esc(t('quoteH'))}</h3><table>${bomHTML(o)}</table>${warList(o).length?`<p class="pd-war"><b>${esc(t('warH'))}:</b> ${esc(warList(o).join(' · '))}</p>`:''}</section>`;
   if(g&&g.yr!=null)h+=`<section class="pd-sec"><h3>${esc(t('genH'))}</h3><p>${esc(t('genYr'))}: <b>${esc(money(g.yr))}</b> (${esc(genLine(g))})${g.yrs!=null?` · ${esc(t('genBack'))} <b>${esc(t('years',f1(g.yrs)))}</b>`:''}</p><p class="pd-fine" style="margin-top:2px!important">${esc(t('genNote'))}</p></section>`;
   if(r&&r.lay)h+=`<section class="pd-sec"><h3>${esc(t('strH'))}</h3>${r.sets.map(st=>`<p>${r.c>1?esc(t('strInv',st.m,st.k))+': ':''}${st.lay.map((x,i)=>`<bdi>MPPT ${i+1}</bdi>: ${esc(t('strG',x.q,x.s))}`).join(' · ')}</p>`).join('')}</section>`;
   if(loads.length)h+=`<section class="pd-sec"><h3>${esc(t('loadsH'))}</h3><ul class="pd-loads">${loads.map(l=>`<li><span>${esc(tn(l.n))}</span><small>${esc(t('pdLoad',+l.q,+l.w,+l.d||0,+l.nh||0))}</small></li>`).join('')}</ul></section>`;
@@ -1056,7 +1103,17 @@ function buildPrint(){
   el.className='pd'+(formalPrint()?' formal':'');
   el.innerHTML=h;
 }
-addEventListener('beforeprint',buildPrint);
+// keep the printed quote on one A4 page: when the content runs long (many loads or extra items), shrink it to fit
+function fitPrint(){
+  const el=$('#printDoc');if(!el.firstElementChild)return;el.style.zoom='';
+  // a zoomed page lays out wider (186mm ÷ zoom), and the drawing grows with the width, so measure at that width after each step
+  const W=186*96/25.4,H=(297-22)*96/25.4-6,css=el.style.cssText;
+  el.style.cssText+=`;display:block;position:absolute;left:-9999px;top:0;width:${W}px`;
+  let z=1;
+  for(let i=0;i<6;i++){const h=el.getBoundingClientRect().height;if(h<=H||z<=.7)break;z=Math.max(.7,Math.floor(z*H/h*1000)/1000-.004);el.style.zoom=z;el.style.width=W/z+'px'}
+  el.style.cssText=css;if(z<1)el.style.zoom=z;
+}
+addEventListener('beforeprint',()=>{buildPrint();fitPrint()});
 const formalPrint=()=>DATA.company.pstyle!=='modern';
 // the naskh font is only used on paper, so the browser would fetch it late: load it before printing
 const loadPrintFonts=()=>formalPrint()&&document.fonts?Promise.race([Promise.all(['400','700'].map(w=>document.fonts.load(`${w} 16px "Noto Naskh Arabic"`,'عرض سعر $0'))),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}):Promise.resolve();
@@ -1110,7 +1167,7 @@ function applyLang(){
   $('#verL').textContent=t('ver',VERSION);
   msg('');bkMsg('');$('#copyMsg').textContent='';themeBtn();
 }
-const renderAll=()=>{applyLang();renderCust();renderLoads();renderParts();renderSet();renderResult();if(draft.view==='quotes')renderQuotes()};
+const renderAll=()=>{applyLang();renderCust();renderLoads();renderExtra();renderParts();renderSet();renderResult();if(draft.view==='quotes')renderQuotes()};
 $('#langB').addEventListener('click',()=>{LANG=EN()?'ar':'en';LS.set('solar-lang',LANG);renderAll();show(draft.view||'design')});
 
 function init(){
@@ -1131,8 +1188,14 @@ $('#loads').addEventListener('input',onLoad);$('#loads').addEventListener('chang
 $('#loads').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;draft.loads.splice(+b.dataset.del,1);renderLoads();changed()});
 $('#addPre').addEventListener('change',e=>{const v=e.target.value;if(v==='')return;draft.loads.push(mk(PRE[+v]));e.target.value='';renderLoads();changed()});
 $('#addCus').addEventListener('click',()=>{draft.loads.push({n:'جهاز',q:1,w:100,s:1,s0:1,du:1,d:4,nh:0});renderLoads();changed();const r=$('#l'+(draft.loads.length-1)+'n');if(r){r.focus();r.select()}});
-$('#newC').addEventListener('click',()=>{draft={sample:false,opt:1,view:'design',cust:{name:'',phone:'',gov:draft.cust.gov,season:'1',grid:0,amps:''},loads:[]};$('#copyMsg').textContent='';renderCust();renderLoads();changed()});
-$('#sampleC').addEventListener('click',()=>{draft=sample();$('#copyMsg').textContent='';renderCust();renderLoads();changed()});
+$('#newC').addEventListener('click',()=>{draft={sample:false,opt:1,view:'design',cust:{name:'',phone:'',gov:draft.cust.gov,season:'1',grid:0,amps:''},loads:[],extra:[],disc:null};$('#copyMsg').textContent='';renderCust();renderLoads();renderExtra();changed()});
+const onExtra=e=>{const el=e.target;
+  if(el.dataset.x!=null){const x=draft.extra[+el.dataset.x];if(!x)return;const f=el.dataset.f;x[f]=f==='n'?el.value:(el.value===''?'':+el.value);changed();return}
+  if(el.id==='xDisc'||el.id==='xDiscK'){const k=$('#xDiscK').value,v=$('#xDisc').value;draft.disc={k,v:v===''?'':+v,cur:QCUR()};$('#xDiscU').textContent=k==='pct'?'%':curS(QCUR());changed()}};
+$('#xtra').addEventListener('input',onExtra);$('#xtra').addEventListener('change',onExtra);
+$('#xtra').addEventListener('click',e=>{const b=e.target.closest('[data-xdel]');if(!b)return;draft.extra.splice(+b.dataset.xdel,1);renderExtra();changed()});
+$('#xAdd').addEventListener('click',()=>{(draft.extra||(draft.extra=[])).push({n:'',q:1,p:'',cur:QCUR()});renderExtra();changed();$('#x'+(draft.extra.length-1)+'n').focus()});
+$('#sampleC').addEventListener('click',()=>{draft=sample();$('#copyMsg').textContent='';renderCust();renderLoads();renderExtra();changed()});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b||b.dataset.sc===SCENE)return;SCENE=b.dataset.sc;drawSys()});
 $('#opts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;draft.opt=+b.dataset.o;changed()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
@@ -1162,19 +1225,19 @@ $('#bkDown').addEventListener('click',downloadBackup);
 $('#bkUp').addEventListener('click',()=>$('#bkFile').click());
 $('#bkFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)});
 $('#saveQ').addEventListener('click',()=>{const r=saveQuote();if(r){renderResult();$('#copyMsg').textContent=t('qSaved',r.no)}});
-$('#printB').addEventListener('click',async()=>{const r=saveQuote();if(r){renderResult();$('#copyMsg').textContent=t('qSaved',r.no)}buildPrint();await loadPrintFonts();window.print()});
+$('#printB').addEventListener('click',async()=>{const r=saveQuote();if(r){renderResult();$('#copyMsg').textContent=t('qSaved',r.no)}buildPrint();await loadPrintFonts();fitPrint();window.print()});
 // sending on WhatsApp keeps a copy in the log; the link is rebuilt with the quote number before it opens
 $('#wa').addEventListener('click',()=>{if(saveQuote())renderResult()});
 $('#qSearch').addEventListener('input',renderQuotes);
 $('#qList').addEventListener('click',e=>{
   const op=e.target.closest('[data-qo]'),dl=e.target.closest('[data-qd]');
   if(op){const r=QUOTES.find(x=>x.id===op.dataset.qo);if(!r)return;
-    draft={sample:false,opt:+r.opt||0,view:'design',qid:r.id,cust:JSON.parse(JSON.stringify(r.cust)),loads:JSON.parse(JSON.stringify(r.loads))};
-    $('#copyMsg').textContent='';renderCust();renderLoads();renderResult();show('design');scrollTo(0,0)}
+    draft={sample:false,opt:+r.opt||0,view:'design',qid:r.id,cust:JSON.parse(JSON.stringify(r.cust)),loads:JSON.parse(JSON.stringify(r.loads)),extra:JSON.parse(JSON.stringify(r.extra||[])),disc:r.disc?{...r.disc}:null};
+    $('#copyMsg').textContent='';renderCust();renderLoads();renderExtra();renderResult();show('design');scrollTo(0,0)}
   if(dl){const r=QUOTES.find(x=>x.id===dl.dataset.qd);if(!r||!confirm(t('qDelConfirm',r.no)))return;
     QUOTES=QUOTES.filter(x=>x!==r);putQuotes();if(draft.qid===r.id){delete draft.qid;renderResult()}renderQuotes()}});
 $('#saveParts').addEventListener('click',persist);$('#saveSet').addEventListener('click',persist);
-$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#qText').value);$('#copyMsg').textContent=t('copied')}catch(e){$('#copyMsg').textContent=t('copyFail');$('details').open=true}});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#qText').value);$('#copyMsg').textContent=t('copied')}catch(e){$('#copyMsg').textContent=t('copyFail');$('#qText').closest('details').open=true}});
 $('#stickB').addEventListener('click',()=>$('#res').scrollIntoView({behavior:'smooth',block:'start'}));
 
 const start=d=>{draft=(d&&d.cust&&Array.isArray(d.loads))?d:((()=>{const x=LS.get('solar-draft');return x&&x.cust&&Array.isArray(x.loads)?x:sample()})());init()};
